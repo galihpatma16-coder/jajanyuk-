@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Jajan Yuk!</title>
+
+  <!-- Font Google Resmi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet Tema Landing & Auth -->
+  <link rel="stylesheet" href="../css/landing.css">
+
+  <style>
+    /* Embedded Stylesheet Fallback untuk Tampilan Login Admin Modern & Responsif */
+    :root {
+      --primary-orange:       #f25900;
+      --primary-orange-hover: #ea580c;
+      --primary-teal:         #029288;
+      --accent-gold:          #fbbf24;
+      --card-bg:              #ffffff;
+      --text-dark:            #0f172a;
+      --text-muted:           #64748b;
+      --border-light:         #fed7aa;
+      --radius-pill:          9999px;
+      --shadow-card:          0 20px 45px -10px rgba(242, 89, 0, 0.14), 0 8px 16px -4px rgba(0, 0, 0, 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 15%, #fffbf5 0%, #fbf8f1 60%, #faede1 100%);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 32px 16px 80px;
+    }
+    .sparkle-decor {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatSparkle 4s ease-in-out infinite alternate;
+    }
+    .sparkle-star { filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.35)); }
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-8px) rotate(4deg); }
+    }
+    .food-decor-left, .food-decor-right {
+      position: fixed;
+      bottom: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.35;
+    }
+    .food-decor-left { left: 24px; }
+    .food-decor-right { right: 24px; }
+    .food-img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.08));
+    }
+    .food-cilok { transform: rotate(-8deg); }
+    .food-esteh { transform: rotate(6deg); width: 80px; height: 80px; }
+    .food-platter { transform: rotate(10deg); width: 110px; height: 110px; }
+    .food-risol { transform: rotate(-12deg); }
+    @media (max-width: 900px) {
+      .food-decor-left, .food-decor-right { opacity: 0.18; }
+      .food-img { width: 65px; height: 65px; }
+    }
+    @media (max-width: 600px) {
+      .food-decor-left, .food-decor-right { display: none; }
+    }
+    .compact-auth-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-light);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      max-width: 400px;
+      width: 100%;
+      padding: 32px 28px 28px;
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      animation: cardFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes cardFadeUp {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-header-seal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .seal-logo-img {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 4px;
+      border: 3px solid var(--accent-gold);
+      box-shadow: 0 8px 20px rgba(242, 89, 0, 0.16);
+      margin-bottom: 12px;
+      transition: transform 0.3s ease;
+    }
+    .seal-logo-img:hover { transform: scale(1.08) rotate(3deg); }
+    .card-main-title {
+      font-family: 'Lilita One', cursive;
+      font-size: 2rem;
+      color: #0d3b66;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+    .card-sub-lead {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .auth-alert {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: left;
+      line-height: 1.35;
+      display: none;
+      animation: alertIn 0.25s ease both;
+    }
+    @keyframes alertIn {
+      0% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .auth-alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+    .auth-alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .pill-input-group { margin-bottom: 14px; }
+    .pill-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-pill);
+      background: #f8fafc;
+      transition: all 0.22s ease;
+    }
+    .pill-input-wrap:focus-within {
+      border-color: var(--primary-orange);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(242, 89, 0, 0.12);
+    }
+    .pill-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 11px 40px 11px 42px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .pill-input::placeholder { color: #94a3b8; font-weight: 500; }
+    .pill-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+    .pill-input-wrap:focus-within .pill-icon { color: var(--primary-orange); }
+    .toggle-password-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 50%;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .toggle-password-btn:hover {
+      color: var(--primary-orange);
+      background-color: rgba(242, 89, 0, 0.08);
+    }
+    .login-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 6px 18px;
+      font-size: 0.8rem;
+    }
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-muted);
+      user-select: none;
+      font-weight: 600;
+    }
+    .remember-label input[type="checkbox"] {
+      accent-color: var(--primary-orange);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    .login-sub-link {
+      color: var(--primary-orange);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.15s;
+    }
+    .login-sub-link:hover { color: var(--primary-orange-hover); text-decoration: underline; }
+    .btn-login-pill {
+      width: 100%;
+      padding: 11px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-family: inherit;
+      background: linear-gradient(135deg, #f25900, #ea580c);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 18px rgba(242, 89, 0, 0.26);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.3px;
+    }
+    .btn-login-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(242, 89, 0, 0.36);
+      filter: brightness(1.04);
+    }
+    .btn-login-pill:active { transform: translateY(0); box-shadow: 0 4px 12px rgba(242, 89, 0, 0.2); }
+    .btn-login-pill:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    .login-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .card-mini-footer {
+      margin-top: 20px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .card-mini-footer:hover {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: var(--primary-orange);
+    }
+    .card-mini-footer code {
+      background: #ffffff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .bottom-hill-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .bottom-hill-svg { width: 100%; height: 100%; fill: rgba(242, 89, 0, 0.05); }
+    .bottom-actions-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+    }
+    .bottom-pill-btn {
+      background: #ffffff;
+      color: var(--primary-teal);
+      border: 1.5px solid #bcece6;
+      border-radius: var(--radius-pill);
+      padding: 8px 20px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.22s ease;
+    }
+    .bottom-pill-btn:hover {
+      background: var(--primary-teal);
+      color: #ffffff;
+      border-color: var(--primary-teal);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(2, 146, 136, 0.25);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       ORNAMEN 1: SPARKLE STARS (✨ 4-Point Diamond Stars Emas di Pojok Kanan Atas)
+       ========================================================================== -->
+  <div class="sparkle-decor" aria-hidden="true">
+    <svg class="sparkle-star" width="38" height="38" viewBox="0 0 100 100" fill="none">
+      <path d="M50 0 C50 32 68 50 100 50 C68 50 50 68 50 100 C50 68 32 50 0 50 C32 50 50 32 50 0 Z" fill="#fbbf24"
+        stroke="#f59e0b" stroke-width="2" />
+    </svg>
+    <svg class="sparkle-star" width="24" height="24" viewBox="0 0 100 100" fill="none" style="margin-top: 14px;">
+      <path d="M50 0 C50 32 68 50 100 50 C68 50 50 68 50 100 C50 68 32 50 0 50 C32 50 50 32 50 0 Z" fill="#fbbf24" />
+    </svg>
+    <svg class="sparkle-star" width="46" height="46" viewBox="0 0 100 100" fill="none">
+      <path d="M50 0 C50 32 68 50 100 50 C68 50 50 68 50 100 C50 68 32 50 0 50 C32 50 50 32 50 0 Z" fill="#fcd34d"
+        stroke="#f59e0b" stroke-width="2" />
+    </svg>
+  </div>
+
+  <!-- ==========================================================================
+       ORNAMEN 2: ILUSTRASI JAJANAN DI BELAKANG BUKIT HIJAU
+       ========================================================================== -->
+  <div class="food-decor-left" aria-hidden="true">
+    <img src="../assets/images/cilok-custom.png" alt="" class="food-img food-cilok">
+    <img src="../assets/images/es-teh-custom.png" alt="" class="food-img food-esteh">
+  </div>
+
+  <div class="food-decor-right" aria-hidden="true">
+    <img src="../assets/images/hero-platter.png" alt="" class="food-img food-platter">
+    <img src="../assets/images/risol-ayam-custom.png" alt="" class="food-img food-risol">
+  </div>
+
+  <!-- ==========================================================================
+       KARTU LOGIN ADMIN (COMPACT FLOATING CARD - SESUAI CONTOH FOTO)
+       ========================================================================== -->
+  <main class="compact-auth-card" id="login-auth-card" aria-label="Portal Login Admin">
+
+    <!-- Judul Header Login (Keluar Kotak di Bagian Atas) -->
+    <header class="card-header-seal">
+      <img src="../assets/images/logo.png" alt="Logo Jajan Yuk!" class="seal-logo-img" width="120" height="120">
+      <h1 class="card-main-title" style="font-size: 2.1rem; margin-bottom: 4px;">Login Admin</h1>
+      <p class="card-sub-lead" style="font-size: 0.8rem; opacity: 0.85;">Portal Operasional & Manajemen</p>
+    </header>
+
+    <!-- Kotak Pesan Notifikasi -->
+    <div class="auth-alert auth-alert-error" id="alert-error" role="alert"></div>
+    <div class="auth-alert auth-alert-success" id="alert-success" role="status"></div>
+
+    <!-- Form Login Admin -->
+    <form id="login-form" novalidate>
+
+      <!-- Input 1: Username / Email -->
+      <div class="pill-input-group">
+        <div class="pill-input-wrap">
+          <input type="text" id="email" class="pill-input" placeholder="Username" required autocomplete="username"
+            aria-label="Username atau Email Admin">
+          <span class="pill-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Input 2: Kata Sandi (Password) -->
+      <div class="pill-input-group">
+        <div class="pill-input-wrap">
+          <input type="password" id="password" class="pill-input" placeholder="Password" required
+            autocomplete="current-password" aria-label="Kata Sandi">
+          <span class="pill-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+          <button type="button" class="toggle-password-btn" id="btn-toggle-password" aria-label="Tampilkan atau sembunyikan kata sandi" title="Lihat/Sembunyikan Password">
+            <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barisan Opsi Sub-Form (Forgot Password & Remember) -->
+      <div class="login-sub-row">
+        <a href="#" class="login-sub-link"
+          onclick="alert('Silakan hubungi Super Admin untuk bantuan pemulihan akses akun Anda.'); return false;">
+          Forgot Password?
+        </a>
+        <label class="remember-label">
+          <input type="checkbox" id="remember" checked>
+          <span>Ingat saya</span>
+        </label>
+      </div>
+
+      <!-- Tombol Login (Compact Pill - Sesuai Foto Contoh: Jangan Besar-Besar) -->
+      <button type="submit" class="btn-login-pill" id="btn-submit" aria-label="Masuk ke Dashboard">
+        <span>Login</span>
+      </button>
+
+    </form>
+
+  </main>
+
+  <!-- ==========================================================================
+       ORNAMEN 3: BUKIT HIJAU ORGANIK DI BAGIAN BAWAH
+       ========================================================================== -->
+  <div class="bottom-hill-wrap" aria-hidden="true">
+    <svg class="bottom-hill-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0,85 C280,145 480,35 780,95 C1080,155 1280,45 1440,75 L1440,220 L0,220 Z" />
+    </svg>
+  </div>
+
+  <!-- Bar Tombol Aksi di Area Bawah (Tautan Navigasi) -->
+  <div class="bottom-actions-bar">
+    <a href="../index.html" class="bottom-pill-btn" aria-label="Buka Toko Konsumen Tanpa Login">
+      <span>↗ Buka Toko Jajan Yuk!</span>
+    </a>
+  </div>
+
+  <!-- Supabase Library & Service -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Jika sudah ada sesi aktif, langsung alihkan ke dashboard
+      if (window.SupabaseService && window.SupabaseService.getAdminSession()) {
+        window.location.replace("dashboard.html");
+        return;
+      }
+
+      const form = document.getElementById("login-form");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const btnSubmit = document.getElementById("btn-submit");
+      const alertError = document.getElementById("alert-error");
+      const alertSuccess = document.getElementById("alert-success");
+
+      function showError(msg) {
+        alertSuccess.style.display = "none";
+        alertError.textContent = msg;
+        alertError.style.display = "block";
+      }
+
+      function showSuccess(msg) {
+        alertError.style.display = "none";
+        alertSuccess.textContent = msg;
+        alertSuccess.style.display = "block";
+      }
+
+      // 1. Toggle Tampilkan / Sembunyikan Password
+      const togglePassBtn = document.getElementById("btn-toggle-password");
+      if (togglePassBtn) {
+        togglePassBtn.addEventListener("click", () => {
+          const isPass = passwordInput.type === "password";
+          passwordInput.type = isPass ? "text" : "password";
+          togglePassBtn.innerHTML = isPass
+            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>`
+            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>`;
+        });
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertError.style.display = "none";
+        alertSuccess.style.display = "none";
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!email || !password) {
+          showError("Mohon masukkan username/email dan kata sandi.");
+          return;
+        }
+
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = '<span class="login-spinner"></span> <span>Memverifikasi...</span>';
+
+        try {
+          const res = await window.SupabaseService.loginAdmin(email, password);
+          if (res && res.success) {
+            btnSubmit.style.background = "#16a34a";
+            btnSubmit.innerHTML = "<span>✓ Berhasil Masuk!</span>";
+            showSuccess("✓ Login berhasil! Mengalihkan ke dashboard...");
+            setTimeout(() => {
+              window.location.href = "dashboard.html";
+            }, 450);
+          } else {
+            showError((res && res.message) || "Username/email atau kata sandi tidak cocok!");
+            btnSubmit.disabled = false;
+            btnSubmit.style.background = "";
+            btnSubmit.innerHTML = "<span>Login</span>";
+          }
+        } catch (err) {
+          showError("Terjadi kendala saat login: " + err.message);
+          btnSubmit.disabled = false;
+          btnSubmit.style.background = "";
+          btnSubmit.innerHTML = "<span>Login</span>";
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

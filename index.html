@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Jajan Yuk! - Pilihan jajanan lezat dan minuman segar untuk menemani harimu. Pesan praktis via WhatsApp!">
+  <title>Jajan Yuk! — Rasa Juara Teman Ngemil Harian</title>
+
+  <!-- Font Eksternal (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Lembar Gaya CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Garis Aksen Emas Paling Atas -->
+  <div class="top-divider-straight"></div>
+
+  <!-- ==========================================================================
+       BAGIAN 1: HEADER & NAVIGASI
+       - Logo lingkaran gantung di tengah
+       - Navigasi link di kiri & kanan
+       - Tombol keranjang belanja di kanan atas
+       ========================================================================== -->
+  <header class="header">
+    <div class="header-inner page-width">
+
+      <!-- Navigasi Kiri -->
+      <nav class="nav nav-left" aria-label="Navigasi Kiri">
+        <a href="#home" class="nav-link active">Beranda</a>
+      </nav>
+
+      <!-- Logo Lingkaran Gantung di Tengah Header -->
+      <a href="#home" class="logo-seal-container" aria-label="Jajan Yuk! Beranda">
+        <img src="assets/images/logo.png" alt="Logo Jajan Yuk! - Teman Ngemil Harian" class="logo-seal-img" width="105"
+          height="105">
+      </a>
+
+      <!-- Navigasi Kanan (Desktop) -->
+      <nav class="nav nav-right" aria-label="Navigasi Kanan">
+        <a href="#cerita" class="nav-link">Cerita Kami</a>
+        <a href="#ulasan" class="nav-link">Ulasan</a>
+        <a href="#tim" class="nav-link">Tim Kami</a>
+        <button class="header-cart" id="open-cart" type="button" aria-label="Buka keranjang belanja">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-label">Keranjang</span>
+          <b id="cart-count">0</b>
+        </button>
+      </nav>
+
+      <!-- Tombol Hamburger Menu (Khusus Tampilan Layar HP - Kiri) -->
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-label="Buka menu navigasi mobile">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Tombol Keranjang Mobile (Khusus Layar HP - Kanan) -->
+      <button class="header-cart mobile-header-cart" id="open-cart-mobile-header" type="button" aria-label="Buka keranjang belanja">
+        <span class="cart-icon">🛒</span>
+        <b id="cart-count-mobile">0</b>
+      </button>
+
+    </div>
+
+    <!-- Menu Drawer Dropdown untuk Layar HP -->
+    <div class="mobile-nav-drawer" id="mobile-nav">
+      <a href="#home" class="mobile-nav-link">Beranda</a>
+      <a href="#cerita" class="mobile-nav-link">Cerita Kami</a>
+      <a href="#ulasan" class="mobile-nav-link">Ulasan Pelanggan</a>
+      <a href="#tim" class="mobile-nav-link">Tim Kami</a>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ==========================================================================
+         BAGIAN 2: HERO BANNER (LATAR MIRING BIRU-ORANYE)
+         - Sisi Kiri (Biru dominan ~65%): Headline, deskripsi, tombol Order Now, garnish
+         - Sisi Kanan (Oranye hangat): Piring hidangan camilan berselera
+         - Garis pemisah bawah: Lurus bersih horizontal (tidak bergerigi)
+         ========================================================================== -->
+    <section class="hero" id="home">
+
+      <!-- Latar Belakang Miring / Diagonal -->
+      <div class="hero-split-bg" aria-hidden="true">
+        <div class="hero-bg-left"></div>
+      </div>
+
+      <div class="hero-container page-width">
+        <!-- Konten Teks Hero (Area Biru Teal) -->
+        <div class="hero-copy reveal">
+          <span class="hero-badge">★ TEMAN NGEMIL SETIAP HARI ★</span>
+
+          <h1 class="hero-title">
+            <span class="hero-subhead">Taste the Best of</span>
+            <span class="hero-highlight">Jajan Yuk!</span>
+          </h1>
+
+          <p class="hero-desc">
+            Pilihan aneka camilan kenyal gurih, renyahnya aneka risol istimewa, dan segarnya es teh manis dingin. Pesan
+            praktis langsung lewat WhatsApp!
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-hero-order">Order Now <span>↗</span></a>
+            <a href="#cerita" class="btn-text-light">Kenalan dengan kami <span>→</span></a>
+          </div>
+
+          <!-- Poin Keunggulan Cepat -->
+          <div class="hero-features-list">
+            <span>🍡 Dibuat Segar</span>
+            <span>🥟 Rasa Otentik</span>
+            <span>🧋 Harga Terjangkau</span>
+          </div>
+
+          <!-- Garnish Hiasan Bahan Segar di Area Biru -->
+          <img src="assets/images/lime.svg" class="garnish garnish-lime" alt="Irisan Jeruk Nipis" loading="lazy">
+          <img src="assets/images/chili.svg" class="garnish garnish-chili" alt="Cabai Merah Segar" loading="lazy">
+          <img src="assets/images/cilantro.svg" class="garnish garnish-leaf" alt="Daun Seledri Aromatik" loading="lazy">
+        </div>
+
+        <!-- Visual Gambar Makanan Hero (Area Oranye) -->
+        <div class="hero-visual reveal">
+          <div class="hero-food-plate">
+            <img src="assets/images/hero-tacos.svg" alt="Penyajian Istimewa Camilan Jajan Yuk!" class="hero-main-img">
+          </div>
+          <!-- Garnish Tambahan di Sisi Makanan -->
+          <img src="assets/images/lime.svg" class="garnish garnish-hero-lime" alt="Jeruk Nipis" loading="lazy">
+          <img src="assets/images/cilantro.svg" class="garnish garnish-hero-leaf" alt="Cilantro" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Garis Pemisah Lurus Horizontal Bawah Hero (Tidak Bergerigi) -->
+      <div class="hero-divider-straight"></div>
+    </section>
+
+
+    <!-- ==========================================================================
+         BAGIAN 3: DAFTAR MENU & KARTU PRODUK
+         - Filter kategori & kolom pencarian cepat
+         - 4 Kartu produk berwarna solid sesuai gambar referensi:
+           1. Cilok       -> Oranye   (Rp10.000)
+           2. Risol Ayam  -> Hijau    (Rp3.000)
+           3. Risol Mayo  -> Merah    (Rp3.000)
+           4. Es Teh      -> Teal     (Rp5.000)
+         ========================================================================== -->
+    <section class="menu-section" id="menu">
+
+      <!-- Palet Warna Vertikal 5 Titik di Tepi Kiri (Aksen Referensi) -->
+      <aside class="palette-bar" aria-hidden="true" title="Palet Warna Jajan Yuk!">
+        <span class="palette-dot dot-teal" title="Warna Teal"></span>
+        <span class="palette-dot dot-green" title="Warna Hijau Lime"></span>
+        <span class="palette-dot dot-black" title="Warna Charcoal"></span>
+        <span class="palette-dot dot-orange" title="Warna Oranye"></span>
+        <span class="palette-dot dot-red" title="Warna Merah Koral"></span>
+      </aside>
+
+      <!-- Ornamen Bintang 8-Sudut Hijau Tersebar -->
+      <img src="assets/images/starburst.svg" class="scatter-star star-1" alt="" aria-hidden="true">
+      <img src="assets/images/starburst.svg" class="scatter-star star-2" alt="" aria-hidden="true">
+      <img src="assets/images/starburst.svg" class="scatter-star star-3" alt="" aria-hidden="true">
+      <img src="assets/images/starburst.svg" class="scatter-star star-4" alt="" aria-hidden="true">
+      <img src="assets/images/starburst.svg" class="scatter-star star-5" alt="" aria-hidden="true">
+
+      <div class="page-width">
+        <!-- Judul Bagian Menu -->
+        <div class="menu-header reveal">
+          <div class="section-title-wrap">
+            <img src="assets/images/starburst.svg" class="header-star" alt="" aria-hidden="true">
+            <h2 class="section-headline">— Menu Pilihan —</h2>
+            <img src="assets/images/starburst.svg" class="header-star" alt="" aria-hidden="true">
+          </div>
+          <p class="section-sub">Pilih jajanan favoritmu. Tinggal klik tambah ke keranjang!</p>
+        </div>
+
+        <!-- Toolbar: Tombol Filter Kategori & Kolom Pencarian -->
+        <div class="menu-toolbar reveal">
+          <div class="filter-group" role="group" aria-label="Filter kategori menu">
+            <button class="filter-btn active" data-filter="semua" type="button">Semua Menu <span
+                class="badge-num">4</span></button>
+            <button class="filter-btn" data-filter="jajanan" type="button">Jajanan <span
+                class="badge-num">3</span></button>
+            <button class="filter-btn" data-filter="minuman" type="button">Minuman <span
+                class="badge-num">1</span></button>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input id="search-input" type="search" placeholder="Cari menu favorit..." aria-label="Cari produk menu">
+          </div>
+        </div>
+
+        <!-- Grid 4 Kartu Produk -->
+        <div class="product-grid" id="product-grid">
+
+          <!-- KARTU 1: Cilok (Warna Oranye) -->
+          <article class="product-card card-orange reveal" data-category="jajanan" data-name="cilok">
+            <div class="card-inner">
+              <div class="card-top">
+                <h3 class="product-title">Cilok</h3>
+                <span class="product-price-pill">Rp10.000</span>
+              </div>
+              <div class="product-img-box">
+                <img src="assets/images/cilok-custom.png" alt="Seporsi Cilok Bumbu Kacang" class="product-img"
+                  loading="lazy">
+              </div>
+              <div class="card-bottom">
+                <p class="product-desc">Camilan kenyal gurih dengan bumbu kacang mantap.</p>
+                <button class="add-btn" data-id="cilok" type="button" aria-label="Tambah Cilok ke keranjang">
+                  <span>+ Tambah</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- KARTU 2: Risol Ayam (Warna Hijau Segar) -->
+          <article class="product-card card-green reveal" data-category="jajanan" data-name="risol ayam">
+            <div class="card-inner">
+              <div class="card-top">
+                <h3 class="product-title">Risol Ayam</h3>
+                <span class="product-price-pill">Rp3.000</span>
+              </div>
+              <div class="product-img-box">
+                <img src="assets/images/risol-ayam-custom.png" alt="Risol Ayam Renyah Gurih Isian Melimpah"
+                  class="product-img" loading="lazy">
+              </div>
+              <div class="card-bottom">
+                <p class="product-desc">Teman ngemil gurih, renyah, dengan isian ayam melimpah.</p>
+                <button class="add-btn" data-id="risol" type="button" aria-label="Tambah Risol Ayam ke keranjang">
+                  <span>+ Tambah</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- KARTU 3: Risol Mayo (Warna Merah Cerah) -->
+          <article class="product-card card-red reveal" data-category="jajanan" data-name="risol mayo">
+            <div class="card-inner">
+              <div class="card-top">
+                <h3 class="product-title">Risol Mayo</h3>
+                <span class="product-price-pill">Rp4.000</span>
+              </div>
+              <div class="product-img-box">
+                <img src="assets/images/risol-mayo-custom.png" alt="Risol Mayo Renyah Isian Mayo Lumer dan Telur"
+                  class="product-img" loading="lazy">
+              </div>
+              <div class="card-bottom">
+                <p class="product-desc">Gorengan renyah dengan isian mayo lumer dan telur.</p>
+                <button class="add-btn" data-id="risolmayo" type="button" aria-label="Tambah Risol Mayo ke keranjang">
+                  <span>+ Tambah</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- KARTU 4: Es Teh (Warna Deep Teal) -->
+          <article class="product-card card-teal reveal" data-category="minuman" data-name="es teh">
+            <div class="card-inner">
+              <div class="card-top">
+                <h3 class="product-title">Es Teh</h3>
+                <span class="product-price-pill">Rp5.000</span>
+              </div>
+              <div class="product-img-box">
+                <img src="assets/images/es-teh-custom.png" alt="Segelas Es Teh Manis Dingin Segar" class="product-img"
+                  loading="lazy">
+              </div>
+              <div class="card-bottom">
+                <p class="product-desc">Segarnya es teh manis dingin, pas buat pelepas dahaga.</p>
+                <button class="add-btn" data-id="esteh" type="button" aria-label="Tambah Es Teh ke keranjang">
+                  <span>+ Tambah</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Pesan jika hasil pencarian kosong -->
+        <p class="no-results" id="no-results" hidden>Menu yang kamu cari belum ditemukan. Coba kata lain, ya.</p>
+
+        <!-- Indikator 5 Titik Carousel (Aksen Desain Referensi) -->
+        <div class="carousel-dots" aria-hidden="true">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <!-- Catatan Kaki Visual -->
+        <p class="photo-note">
+          ★ Catatan: Seluruh menu dibuat segar setiap hari dan siap dipesan langsung via WhatsApp resmi Jajan Yuk!.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         BAGIAN 4: CERITA KAMI & 3 KARTU KEUNGGULAN
+         - Layout 3 kartu fitur berwarna (Merah-Oranye, Teal, Hijau Lime)
+         - Emblem seal di sudut kiri atas setiap kartu
+         ========================================================================== -->
+    <section class="features-section" id="cerita">
+
+      <!-- Garis Pemisah Lurus Atas -->
+      <div class="section-divider-straight"></div>
+
+      <div class="page-width">
+        <!-- Judul Bagian -->
+        <div class="features-header reveal">
+          <h2 class="features-main-title">Kenapa Pilih Jajan Yuk?</h2>
+          <p class="features-sub">Rahasia kelezatan sederhana yang selalu bikin rindu untuk ngemil lagi.</p>
+        </div>
+
+        <!-- Grid 3 Kartu Keunggulan -->
+        <div class="features-grid">
+
+          <!-- Kartu 1: Bahan Pilihan (Merah-Oranye) -->
+          <div class="feature-card fcard-orange reveal">
+            <div class="fcard-badge">
+              <img src="assets/images/logo.png" alt="Logo" class="fcard-logo" aria-hidden="true">
+            </div>
+            <div class="fcard-content">
+              <h3 class="fcard-title">Bahan Pilihan</h3>
+              <p class="fcard-text">
+                Semua jajanan diolah menggunakan bahan baku pilihan segar setiap hari, tanpa bahan pengawet berbahaya.
+                Rasa otentik yang terjaga kebersihannya.
+              </p>
+            </div>
+            <div class="fcard-accent">
+              <img src="assets/images/lime.svg" class="fcard-garnish" alt="Bahan Segar">
+            </div>
+          </div>
+
+          <!-- Kartu 2: Harga Bersahabat (Teal) -->
+          <div class="feature-card fcard-teal reveal">
+            <div class="fcard-badge">
+              <img src="assets/images/logo.png" alt="Logo" class="fcard-logo" aria-hidden="true">
+            </div>
+            <div class="fcard-content">
+              <h3 class="fcard-title">Harga Bersahabat</h3>
+              <p class="fcard-text">
+                Ngemil enak dan puas tanpa khawatir kantong jebol! Harga bersahabat mulai dari Rp3.000 untuk teman
+                ngemil belajar, santai, maupun kumpul bersama.
+              </p>
+            </div>
+            <div class="fcard-accent">
+              <img src="assets/images/chili.svg" class="fcard-garnish" alt="Bumbu Nikmat">
+            </div>
+          </div>
+
+          <!-- Kartu 3: Pesan Praktis (Hijau Lime) -->
+          <div class="feature-card fcard-green reveal">
+            <div class="fcard-badge">
+              <img src="assets/images/logo.png" alt="Logo" class="fcard-logo" aria-hidden="true">
+            </div>
+            <div class="fcard-content">
+              <h3 class="fcard-title">Pesan Praktis</h3>
+              <p class="fcard-text">
+                Tinggal pilih jajanan yang kamu mau, klik pesan, dan pesananmu otomatis dirangkum rapi ke WhatsApp.
+                Konfirmasi cepat tanpa ribet!
+              </p>
+            </div>
+            <div class="fcard-accent">
+              <img src="assets/images/cilok-custom.png" class="fcard-garnish-snack" alt="Pesan Mudah">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         BAGIAN 5: SOCIAL PROOF & TESTIMONI PELANGGAN
+         - 4 Kotak Statistik Social Proof Sejajar
+         - Ajakan berbagi saran/ulasan via WhatsApp resmi
+         ========================================================================== -->
+    <section class="reviews-section" id="ulasan">
+      <div class="page-width">
+
+        <!-- 4 Kotak Statistik Social Proof (Sejajar, Pastel, Elegan) -->
+        <div class="social-proof-stats reveal">
+          <!-- 1. Jajanan Terjual -->
+          <div class="stat-card stat-orange">
+            <div class="stat-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18"></path>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-number" id="stat-sold-count">1.200+</span>
+              <h3 class="stat-title">Jajanan Terjual</h3>
+              <p class="stat-desc">Porsi dinikmati pelanggan</p>
+            </div>
+          </div>
+
+          <!-- 2. Pelanggan -->
+          <div class="stat-card stat-green">
+            <div class="stat-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-number" id="stat-customer-count">350+</span>
+              <h3 class="stat-title">Pelanggan</h3>
+              <p class="stat-desc">Pencinta jajanan se-Kota</p>
+            </div>
+          </div>
+
+          <!-- 3. Pilihan Menu -->
+          <div class="stat-card stat-amber">
+            <div class="stat-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                <path d="M7 2v20"></path>
+                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Z"></path>
+                <path d="M21 15v7"></path>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-number" id="stat-menu-count">4</span>
+              <h3 class="stat-title">Pilihan Menu</h3>
+              <p class="stat-desc">Cilok, Risol & Es Teh khas</p>
+            </div>
+          </div>
+
+          <!-- 4. Pesan Mudah -->
+          <div class="stat-card stat-teal">
+            <div class="stat-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-number" id="stat-wa-feature">WhatsApp</span>
+              <h3 class="stat-title">Pesan Mudah</h3>
+              <p class="stat-desc">Order praktis langsung via WA</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-box reveal">
+          <div class="reviews-header">
+            <span class="reviews-kicker">✦ CERITA & TESTIMONI ✦</span>
+            <h2 class="reviews-title">Suara Kamu Sangat <em>Berarti!</em></h2>
+            <p class="reviews-desc">
+              Sudah menikmati jajanan Jajan Yuk!? Berikan ulasan dan ceritakan pengalaman ngemilmu langsung di website agar kami terus menyajikan yang terbaik!
+            </p>
+            <button type="button" class="btn-write-review" id="btn-open-review-modal" aria-label="Buka formulir tulis ulasan pelanggan">
+              <span>⭐ Tulis Ulasan Kamu</span>
+            </button>
+          </div>
+
+          <div class="reviews-card-empty" id="reviews-display-area">
+            <div class="review-badge-icon">⭐</div>
+            <strong>Ulasan Asli Segera Hadir di Sini</strong>
+            <small>Kami hanya menampilkan testimoni nyata dari pelanggan setia Jajan Yuk!</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         BAGIAN TIM / OUR TEAM JAJAN YUK!
+         - Horizontal carousel 7 anggota tim
+         - 5 kartu tampak di desktop, 3 di tablet, 1-2 di mobile
+         - Kartu tengah membesar 5-10% (is-center)
+         - Lightbox modal untuk foto anggota
+         ========================================================================== -->
+    <section class="team-section" id="tim">
+      <div class="page-width">
+        <div class="team-header reveal">
+          <span class="team-kicker">✦ DIBALIK RASA JUARA ✦</span>
+          <h2 class="team-main-title">Tim Hebat <em>Jajan Yuk!</em></h2>
+          <p class="team-sub">
+            Mengenal lebih dekat rekan-rekan berdedikasi di balik cita rasa favoritmu. Seluruh anggota berkolaborasi erat dan berpartisipasi langsung dalam kegiatan penjualan!
+          </p>
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="team-carousel-wrapper reveal">
+          <!-- Tombol Navigasi Kiri -->
+          <button class="team-nav-btn team-prev-btn" id="team-prev-btn" type="button" aria-label="Geser ke anggota sebelumnya">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <!-- Viewport Karusel -->
+          <div class="team-carousel-viewport" id="team-carousel-viewport" tabindex="0" role="region" aria-label="Karusel Anggota Tim Jajan Yuk">
+            <div class="team-carousel-track" id="team-carousel-track">
+              <!-- 1. FERDIANSYAH -->
+              <div class="team-card" data-index="0" data-name="FERDIANSYAH" data-role="Business Planner" data-badge="Perencanaan Bisnis &amp; Penjualan" data-img="assets/images/team/ferdiansyah.jpeg">
+                <div class="team-card-photo-wrap" role="button" tabindex="0" aria-label="Buka foto FERDIANSYAH dalam ukuran besar">
+                  <img src="assets/images/team/ferdiansyah.jpeg" alt="Foto FERDIANSYAH - Business Planner" class="team-card-photo" loading="lazy">
+                  <span class="team-photo-zoom-hint">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Perbesar
+                  </span>
+                </div>
+                <div class="team-card-info">
+                  <h3 class="team-card-name">FERDIANSYAH</h3>
+                  <p class="team-card-role">Business Planner</p>
+                  <span class="team-card-tag">✦ Penjualan &amp; Operasional</span>
+                </div>
+              </div>
+
+              <!-- 2. JEAN MICHEL -->
+              <div class="team-card" data-index="1" data-name="JEAN MICHEL" data-role="Product &amp; Production" data-badge="Inovasi Produk &amp; Standarisasi Rasa" data-img="assets/images/team/jean-michel.jpeg">
+                <div class="team-card-photo-wrap" role="button" tabindex="0" aria-label="Buka foto JEAN MICHEL dalam ukuran besar">
+                  <img src="assets/images/team/jean-michel.jpeg" alt="Foto JEAN MICHEL - Product &amp; Production" class="team-card-photo" loading="lazy">
+                  <span class="team-photo-zoom-hint">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Perbesar
+                  </span>
+                </div>
+                <div class="team-card-info">
+                  <h3 class="team-card-name">JEAN MICHEL</h3>
+                  <p class="team-card-role">Product &amp; Production</p>
+                  <span class="team-card-tag">✦ Penjualan &amp; Operasional</span>
+                </div>
+              </div>
+
+              <!-- 3. BIO ANTARIKSA -->
+              <div class="team-card" data-index="2" data-name="BIO ANTARIKSA" data-role="Supply &amp; Procurement" data-badge="Pengadaan Bahan Segar &amp; Rantai Pasok" data-img="assets/images/team/bio-antariksa.jpeg">
+                <div class="team-card-photo-wrap" role="button" tabindex="0" aria-label="Buka foto BIO ANTARIKSA dalam ukuran besar">
+                  <img src="assets/images/team/bio-antariksa.jpeg" alt="Foto BIO ANTARIKSA - Supply &amp; Procurement" class="team-card-photo" loading="lazy">
+                  <span class="team-photo-zoom-hint">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Perbesar
+                  </span>
+                </div>
+                <div class="team-card-info">
+                  <h3 class="team-card-name">BIO ANTARIKSA</h3>
+                  <p class="team-card-role">Supply &amp; Procurement</p>
+                  <span class="team-card-tag">✦ Penjualan &amp; Operasional</span>
+                </div>
+              </div>
+
+              <!-- 4. GALIH PATMA -->
+              <div class="team-card" data-index="3" data-name="GALIH PATMA" data-role="Business Administration" data-badge="Administrasi &amp; Tata Kelola Dokumen" data-img="assets/images/team/Galih.jpeg">
+                <div class="team-card-photo-wrap" role="button" tabindex="0" aria-label="Buka foto GALIH PATMA dalam ukuran besar">
+                  <img src="assets/images/team/Galih.jpeg" alt="Foto GALIH PATMA - Business Administration" class="team-card-photo" loading="lazy">
+                  <span class="team-photo-zoom-hint">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Perbesar
+                  </span>
+                </div>
+                <div class="team-card-info">
+                  <h3 class="team-card-name">GALIH PATMA</h3>
+                  <p class="team-card-role">Business Administration</p>
+                  <span class="team-card-tag">✦ Penjualan &amp; Operasional</span>
+                </div>
+              </div>
+
+              <!-- 5. FADILAH -->
+              <div class="team-card" data-index="4" data-name="FADILAH" data-role="Financial Management" data-badge="Manajemen Arus Kas &amp; Anggaran Toko" data-img="assets/images/team/fadilah.jpeg">
+                <div class="team-card-photo-wrap" role="button" tabindex="0" aria-label="Buka foto FADILAH dalam ukuran besar">
+                  <img src="assets/images/team/fadilah.jpeg" alt="Foto FADILAH - Financial Management" class="team-card-photo" loading="lazy">
+                  <span class="team-photo-zoom-hint">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Perbesar
+                  </span>
+                </div>
+                <div class="team-card-info">
+                  <h3 class="team-card-name">FADILAH</h3>
+                  <p class="team-card-role">Financial Management</p>
+                  <span class="team-card-tag">✦ Penjualan &amp; Operasional</span>
+                </div>
+              </div>
+
+              <!-- 6. UTARI -->
+              <div class="team-card" data-index="5" data-name="UTARI" data-role="Financial Management" data-badge="Tata Kelola Keuangan &amp; Kas Toko" data-img="assets/images/team/utari.jpeg">
+                <div class="team-card-photo-wrap" role="button" tabindex="0" aria-label="Buka foto UTARI dalam ukuran besar">
+                  <img src="assets/images/team/utari.jpeg" alt="Foto UTARI - Financial Management" class="team-card-photo" loading="lazy">
+                  <span class="team-photo-zoom-hint">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Perbesar
+                  </span>
+                </div>
+                <div class="team-card-info">
+                  <h3 class="team-card-name">UTARI</h3>
+                  <p class="team-card-role">Financial Management</p>
+                  <span class="team-card-tag">✦ Penjualan &amp; Operasional</span>
+                </div>
+              </div>
+
+              <!-- 7. FIQRAM SYAIF ALI -->
+              <div class="team-card" data-index="6" data-name="FIQRAM SYAIF ALI" data-role="Marketing &amp; Brand Communication" data-badge="Pemasaran &amp; Komunikasi Merek" data-img="assets/images/team/fiqram-syaif-ali.jpeg">
+                <div class="team-card-photo-wrap" role="button" tabindex="0" aria-label="Buka foto FIQRAM SYAIF ALI dalam ukuran besar">
+                  <img src="assets/images/team/fiqram-syaif-ali.jpeg" alt="Foto FIQRAM SYAIF ALI - Marketing &amp; Brand Communication" class="team-card-photo" loading="lazy">
+                  <span class="team-photo-zoom-hint">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Perbesar
+                  </span>
+                </div>
+                <div class="team-card-info">
+                  <h3 class="team-card-name">FIQRAM SYAIF ALI</h3>
+                  <p class="team-card-role">Marketing &amp; Brand Communication</p>
+                  <span class="team-card-tag">✦ Penjualan &amp; Operasional</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Navigasi Kanan -->
+          <button class="team-nav-btn team-next-btn" id="team-next-btn" type="button" aria-label="Geser ke anggota berikutnya">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Indikator Dots -->
+        <div class="team-carousel-dots" id="team-carousel-dots" role="tablist" aria-label="Titik navigasi karusel anggota tim">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================================
+       BAGIAN 6: FOOTER (INFORMASI TOKO & KONTAK)
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="page-width footer-content">
+      <!-- Identitas Brand Footer -->
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Jajan Yuk! Logo" class="footer-logo-img">
+        <h3 class="footer-title">Jajan Yuk!</h3>
+        <p class="footer-tagline">05SISE005 KELOMPOK 1</p>
+        <p class="footer-tagline">FERDIANSYAH, JEAN, BIO, FADILAH, UTARI, FIQRAM, GALIH</p>
+      </div>
+
+      <!-- Tautan Navigasi Cepat -->
+      <div class="footer-links">
+        <h4>Navigasi Cepat</h4>
+        <ul>
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#menu">Daftar Menu</a></li>
+          <li><a href="#cerita">Tentang Kami</a></li>
+          <li><a href="#ulasan">Kirim Ulasan</a></li>
+          <li><a href="#tim">Tim Kami</a></li>
+          <li><a href="index.html" style="color:var(--accent-gold);font-weight:700;">🚪 Pilihan Akses</a></li>
+          <li><a href="admin/login.html" style="color:var(--accent-gold);font-weight:700;">🔒 Portal Admin</a></li>
+        </ul>
+      </div>
+
+      <!-- Informasi Kontak & Jam Operasional -->
+      <div class="footer-contact">
+        <h4>Kontak Pemesanan</h4>
+        <p>📱 WhatsApp: <strong>083815615063</strong></p>
+        <p>🕐 Buka Setiap Hari: 09.00 - 21.00 WIB</p>
+        <p>📍 Siap Melayani Pesanan Jajanan Favoritmu</p>
+      </div>
+    </div>
+
+    <!-- Baris Hak Cipta Bawah -->
+    <div class="footer-bottom page-width">
+      <span>© <span id="year">2026</span> <strong>Jajan Yuk!</strong>Program Studi Sistem Informasi, Fakultas Ilmu
+        Komputer,Universitas Pamulang Kampus Kota Serang</span>
+      <span>Dibuat untuk konsumen JAJAN YUK!</span>
+    </div>
+  </footer>
+
+
+  <!-- ==========================================================================
+       BAGIAN 7: TOMBOL FLOATING WHATSAPP & MODAL KERANJANG BELANJA
+       ========================================================================== -->
+
+  <!-- Tombol Melayang WhatsApp di Pojok Kanan Bawah -->
+  <a class="floating-wa"
+    href="https://wa.me/6283815615063?text=Halo%20Jajan%20Yuk%21%20Saya%20ingin%20bertanya%20tentang%20menu."
+    target="_blank" rel="noopener" aria-label="Chat WhatsApp resmi Jajan Yuk!">
+    <span class="wa-icon">💬</span>
+    <span class="wa-label">Chat Kami</span>
+  </a>
+
+  <!-- Modal Drawer Keranjang Belanja -->
+  <div class="cart-overlay" id="cart-overlay" hidden>
+    <!-- Latar Belakang Gelap (Klik untuk Menutup) -->
+    <div class="cart-backdrop" id="close-cart-backdrop"></div>
+
+    <!-- Panel Keranjang (Geser dari Kanan) -->
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+
+      <!-- Header Keranjang -->
+      <div class="cart-header">
+        <div>
+          <span class="cart-kicker">PESANAN KAMU</span>
+          <h2 id="cart-title">Keranjang Belanja 🛒</h2>
+        </div>
+        <button class="close-btn" id="close-cart" type="button" aria-label="Tutup keranjang belanja">×</button>
+      </div>
+
+      <!-- Judul Rincian Belanja -->
+      <div class="cart-section-title">
+        <span>📋 Rincian Belanja:</span>
+      </div>
+
+      <!-- Wadah Daftar Item Keranjang (Diisi Otomatis oleh JavaScript) -->
+      <div class="cart-items" id="cart-items">
+        <div class="empty-cart">
+          <span class="empty-icon">🛍️</span>
+          <h3>Keranjang masih kosong</h3>
+          <p>Yuk, pilih jajanan favoritmu dulu!</p>
+        </div>
+      </div>
+
+      <!-- Bagian Bawah Keranjang: Total & Form Checkout Terintegrasi -->
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Total Pembayaran:</span>
+          <strong id="cart-total">Rp0</strong>
+        </div>
+
+        <div class="form-group">
+          <label for="customer-name">Nama Pemesan <span class="req">*</span></label>
+          <input id="customer-name" type="text" placeholder="Masukkan nama kamu..." required autocomplete="name">
+        </div>
+
+        <!-- Pilihan Layanan: Pickup vs Delivery (100% Gratis Ongkir) -->
+        <div class="form-group">
+          <label>Pilihan Layanan</label>
+          <div class="delivery-toggle-group">
+            <button type="button" class="delivery-toggle-btn active" id="btn-pickup" data-type="pickup">
+              <span>🏪 Ambil Sendiri</span>
+              <small>Pickup (Rp0)</small>
+            </button>
+            <button type="button" class="delivery-toggle-btn" id="btn-delivery" data-type="delivery">
+              <span>🛵 Diantar Kurir</span>
+              <small>100% GRATIS ONGKIR</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dropdown Area Layanan (Khusus Delivery) -->
+        <div class="form-group" id="group-shipping-area" hidden>
+          <label for="shipping-area">Pilih Area Layanan <span class="req">*</span></label>
+          <select id="shipping-area" class="select-custom">
+            <option value="">-- Memuat Area Layanan --</option>
+          </select>
+        </div>
+
+        <!-- Alamat Lengkap Pengantaran (Khusus Delivery) -->
+        <div class="form-group" id="group-delivery-address" hidden>
+          <label for="delivery-address">Alamat Pengantaran <span class="req">*</span></label>
+          <textarea id="delivery-address" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, patokan..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="customer-note">Catatan Pesanan (opsional)</label>
+          <textarea id="customer-note" rows="2"
+            placeholder="Contoh: Bumbu kacang dipisah / sambal banyak..."></textarea>
+        </div>
+
+        <!-- Tombol Aksi Checkout -->
+        <div class="cart-actions-group">
+          <button class="btn-checkout-qris" id="checkout-qris-button" type="button">
+            <span>⚡ Bayar Sekarang (QRIS)</span>
+          </button>
+          <button class="btn-checkout-wa" id="checkout-button" type="button">
+            <span>Atau Pesan via WhatsApp ↗</span>
+          </button>
+        </div>
+        <small class="checkout-note">Pembayaran diverifikasi aman secara instan oleh sistem Jajan Yuk!.</small>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 1: PEMBAYARAN QRIS & UNGGAH BUKTI TRANSFER (30 Menit Batas Waktu)
+       ========================================================================== -->
+  <div class="jy-modal-overlay" id="qris-modal" hidden>
+    <div class="jy-modal-box">
+      <div class="jy-modal-header">
+        <h3 class="jy-modal-title">Pembayaran QRIS ⚡</h3>
+        <button class="jy-modal-close" id="close-qris-modal" type="button" aria-label="Tutup modal">×</button>
+      </div>
+      <div class="jy-modal-body">
+
+        <!-- Batas Waktu Pembayaran 30 Menit -->
+        <div class="countdown-box" id="qris-countdown-box">
+          <div>
+            <div style="font-size:0.8rem;font-weight:700;color:var(--text-dark);">Sisa Waktu Pembayaran:</div>
+            <div class="countdown-timer" id="qris-countdown-timer">30:00</div>
+          </div>
+          <span style="font-size:1.6rem;">⏱️</span>
+        </div>
+
+        <!-- Frame Gambar QRIS Resmi & Total -->
+        <div class="qris-display-frame">
+          <img src="assets/images/qris-code.jpeg" alt="Kode QRIS Resmi Jajan Yuk!" class="qris-qr-image" width="260"
+            height="308">
+          <div style="font-size:0.88rem;color:var(--text-muted);margin-top:8px;">Kode Pesanan: <strong
+              id="qris-order-id" style="color:var(--text-dark);">JJY-...</strong></div>
+          <div class="qris-total-badge" id="qris-total-amount">Rp0</div>
+        </div>
+
+        <!-- Form Unggah Bukti Pembayaran -->
+        <div id="qris-upload-section">
+          <div style="font-weight:800;font-size:0.95rem;margin-bottom:6px;color:var(--text-dark);">Unggah Bukti
+            Transfer:</div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">Format JPG, PNG, atau WebP (Maksimal
+            ukuran 3 MB).</p>
+
+          <label class="upload-drop-zone" for="proof-file-input" id="drop-zone-label">
+            <span class="upload-icon">📸</span>
+            <strong id="proof-file-name" style="color:var(--hero-orange);display:block;font-size:0.9rem;">Pilih Foto
+              Bukti Pembayaran</strong>
+            <small style="color:var(--text-muted);font-size:0.75rem;">Klik di sini untuk mengambil dari galeri /
+              kamera</small>
+            <input type="file" id="proof-file-input" accept="image/png, image/jpeg, image/webp" style="display:none;">
+          </label>
+
+          <button class="btn-checkout-qris" id="btn-submit-proof" type="button" disabled>
+            <span>Kirim Bukti Pembayaran ➔</span>
+          </button>
+        </div>
+
+        <!-- Notifikasi Sukses Unggah -->
+        <div id="qris-success-section" hidden style="text-align:center;padding:12px 0;">
+          <div style="font-size:3rem;margin-bottom:8px;">🎉</div>
+          <h4 style="font-size:1.2rem;color:#16a34a;margin-bottom:6px;">Bukti Pembayaran Terkirim!</h4>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
+            Admin kami sedang memverifikasi pembayaran Anda. Pesanan Anda akan segera diproses dan disiapkan!
+          </p>
+          <button class="btn-checkout-qris" id="btn-close-qris-success" type="button" onclick="if(window.closeQrisModal){window.closeQrisModal();}else{const m=document.getElementById('qris-modal');if(m){m.classList.remove('open');m.hidden=true;}document.body.style.overflow='';}">
+            <span>✓ Selesai & Tutup</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: PELACAKAN STATUS PESANAN (Tracking Token 256-bit)
+       ========================================================================== -->
+  <div class="jy-modal-overlay" id="tracking-modal" hidden>
+    <div class="jy-modal-box">
+      <div class="jy-modal-header">
+        <h3 class="jy-modal-title">Pelacakan Pesanan 📍</h3>
+        <button class="jy-modal-close" id="close-tracking-modal" type="button" aria-label="Tutup modal">×</button>
+      </div>
+      <div class="jy-modal-body">
+
+        <!-- Form Pencarian Pesanan -->
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+          <div>
+            <label for="track-order-id" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:4px;">Kode
+              Pesanan</label>
+            <input type="text" id="track-order-id"
+              style="width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:10px;"
+              placeholder="Contoh: JJY-20261125-1234">
+          </div>
+          <div>
+            <label for="track-token" style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:4px;">Tracking
+              Token (256-bit)</label>
+            <input type="text" id="track-token"
+              style="width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:monospace;font-size:0.85rem;"
+              placeholder="Masukkan token rahasia pelacakan...">
+          </div>
+          <button class="btn-checkout-qris" id="btn-do-track" type="button" style="padding:12px;margin-top:4px;">
+            <span>🔍 Lacak Pesanan</span>
+          </button>
+        </div>
+
+        <!-- Hasil Pelacakan -->
+        <div id="tracking-result-box" hidden>
+
+          <!-- Stepper Progres Pesanan -->
+          <div class="tracking-stepper">
+            <div class="stepper-step" id="step-1">
+              <div class="stepper-circle">1</div>
+              <div class="stepper-label">Pesan</div>
+            </div>
+            <div class="stepper-step" id="step-2">
+              <div class="stepper-circle">2</div>
+              <div class="stepper-label">Bayar</div>
+            </div>
+            <div class="stepper-step" id="step-3">
+              <div class="stepper-circle">3</div>
+              <div class="stepper-label">Verifikasi</div>
+            </div>
+            <div class="stepper-step" id="step-4">
+              <div class="stepper-circle">4</div>
+              <div class="stepper-label">Dimasak</div>
+            </div>
+            <div class="stepper-step" id="step-5">
+              <div class="stepper-circle">5</div>
+              <div class="stepper-label">Siap/Kirim</div>
+            </div>
+            <div class="stepper-step" id="step-6">
+              <div class="stepper-circle">6</div>
+              <div class="stepper-label">Selesai</div>
+            </div>
+          </div>
+
+          <!-- Kartu Detail Pesanan -->
+          <div class="order-info-card">
+            <div class="order-info-row">
+              <span style="color:var(--text-muted);">Status:</span>
+              <strong id="track-status-pill"
+                style="padding:4px 10px;border-radius:9999px;font-size:0.8rem;text-transform:uppercase;background:#e2e8f0;color:#0f172a;">-</strong>
+            </div>
+            <div class="order-info-row">
+              <span style="color:var(--text-muted);">Layanan:</span>
+              <span id="track-delivery-type" style="font-weight:700;">-</span>
+            </div>
+            <div class="order-info-row" id="track-address-row" hidden>
+              <span style="color:var(--text-muted);">Alamat:</span>
+              <span id="track-address" style="font-weight:600;text-align:right;max-width:60%;">-</span>
+            </div>
+            <div class="order-info-row">
+              <span style="color:var(--text-muted);">Total Tagihan:</span>
+              <strong id="track-total-amount" style="color:var(--hero-orange);font-size:1.1rem;">-</strong>
+            </div>
+            <div class="order-info-row">
+              <span style="color:var(--text-muted);">Ongkos Kirim:</span>
+              <strong style="color:#16a34a;">Rp0 (GRATIS ONGKIR)</strong>
+            </div>
+          </div>
+
+          <!-- Rincian Menu Dipesan -->
+          <div style="font-weight:800;font-size:0.9rem;margin-bottom:8px;">Menu yang Dipesan:</div>
+          <div id="track-items-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;"></div>
+
+          <!-- Tombol Beri Ulasan (Jika status pesanan selesai) -->
+          <div id="track-review-prompt" hidden>
+            <button class="btn-checkout-qris" id="btn-open-review-form" type="button" style="background:#029288;">
+              <span>⭐ Berikan Ulasan Pesanan</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 3: BERI ULASAN PELANGGAN
+       ========================================================================== -->
+  <div class="jy-modal-overlay" id="review-modal" hidden>
+    <div class="jy-modal-box">
+      <div class="jy-modal-header">
+        <h3 class="jy-modal-title">Beri Ulasan Jajanan ⭐</h3>
+        <button class="jy-modal-close" id="close-review-modal" type="button" aria-label="Tutup modal">×</button>
+      </div>
+      <div class="jy-modal-body">
+        <p style="font-size:0.88rem;color:var(--text-muted);text-align:center;margin-bottom:14px;">
+          Bagaimana rasa jajanan kami? Beri bintang dan ceritakan pengalaman ngemilmu langsung di website!
+        </p>
+
+        <!-- Bintang Rating 1-5 -->
+        <div class="star-rating-box" id="star-box" style="margin-bottom:14px;">
+          <button type="button" class="star-rating-btn active" data-rating="1" aria-label="Rating 1 bintang">★</button>
+          <button type="button" class="star-rating-btn active" data-rating="2" aria-label="Rating 2 bintang">★</button>
+          <button type="button" class="star-rating-btn active" data-rating="3" aria-label="Rating 3 bintang">★</button>
+          <button type="button" class="star-rating-btn active" data-rating="4" aria-label="Rating 4 bintang">★</button>
+          <button type="button" class="star-rating-btn active" data-rating="5" aria-label="Rating 5 bintang">★</button>
+        </div>
+        <input type="hidden" id="review-rating-value" value="5">
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="review-customer-name">Nama Pelanggan <span class="req" style="color:#ef4444;">*</span></label>
+          <input type="text" id="review-customer-name" placeholder="Nama Anda (contoh: Budi / Siti)..." required maxlength="100">
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="review-product">Produk yang Dibeli <span class="req" style="color:#ef4444;">*</span></label>
+          <select id="review-product" class="form-select" required style="width:100%;padding:10px 14px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:0.95rem;background:#fff;color:#1e293b;">
+            <option value="" disabled selected>Pilih salah satu produk...</option>
+            <option value="Cilok">Cilok</option>
+            <option value="Risol ayam">Risol ayam</option>
+            <option value="Risol mayo">Risol mayo</option>
+            <option value="Es Teh">Es Teh</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="review-text">Komentar atau Pengalaman <span class="req" style="color:#ef4444;">*</span></label>
+          <textarea id="review-text" rows="3" placeholder="Ceritakan rasa, tekstur, atau pelayanan Jajan Yuk!..." required maxlength="500"></textarea>
+        </div>
+
+        <button class="btn-checkout-qris" id="btn-submit-review" type="button">
+          <span>Kirim Ulasan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast Mengambang -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==========================================================================
+       MODAL LIGHTBOX FOTO TIM JAJAN YUK!
+       ========================================================================== -->
+  <div class="team-lightbox-modal" id="team-lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="team-modal-name" aria-hidden="true">
+    <div class="team-lightbox-overlay" id="team-lightbox-overlay"></div>
+    <div class="team-lightbox-container">
+      <!-- Tombol Tutup -->
+      <button class="team-lightbox-close" id="team-lightbox-close" type="button" aria-label="Tutup jendela foto">&times;</button>
+
+      <!-- Navigasi Modal Prev & Next -->
+      <button class="team-modal-nav-btn team-modal-prev" id="team-modal-prev" type="button" aria-label="Foto anggota sebelumnya">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="team-modal-nav-btn team-modal-next" id="team-modal-next" type="button" aria-label="Foto anggota berikutnya">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Konten Modal: Foto & Keterangan Lengkap -->
+      <div class="team-lightbox-content">
+        <div class="team-lightbox-image-box">
+          <img id="team-modal-img" src="assets/images/team/ferdiansyah.jpeg" alt="Foto Anggota Tim Jajan Yuk!" class="team-lightbox-img">
+        </div>
+        <div class="team-lightbox-info">
+          <span class="team-modal-kicker">✦ PROFIL ANGGOTA TIM ✦</span>
+          <h3 class="team-modal-name" id="team-modal-name">FERDIANSYAH</h3>
+          <p class="team-modal-role" id="team-modal-role">Business Planner</p>
+          <p class="team-modal-division" id="team-modal-division">Perencanaan Bisnis &amp; Penjualan</p>
+          <div class="team-modal-badge">
+            <span class="team-modal-badge-icon">🤝</span>
+            <span>Berpartisipasi aktif dalam kegiatan penjualan dan pelayanan pelanggan langsung</span>
+          </div>
+          <div class="team-modal-counter" id="team-modal-counter">1 dari 7 Anggota</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skrip JavaScript Utama -->
+  <!-- Supabase Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Konfigurasi Supabase Terpisah (Aman untuk Frontend) -->
+  <script src="js/supabase-config.js"></script>
+
+  <!-- Skrip JavaScript Terstruktur -->
+  <script src="js/supabase.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

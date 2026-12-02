@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Manajemen Admin — Jajan Yuk!</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-orange: #fb6913;
+      --primary-teal:   #029288;
+      --accent-gold:    #fbbf24;
+      --bg-light:       #f8fafc;
+      --card-bg:        #ffffff;
+      --text-dark:      #0f172a;
+      --text-muted:     #64748b;
+      --border-color:   #e2e8f0;
+      --radius-sm:      8px;
+      --radius-md:      14px;
+      --radius-lg:      20px;
+      --radius-pill:    9999px;
+      --shadow-sm:      0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md:      0 8px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP NAVBAR */
+    .topbar {
+      background-color: #ffffff;
+      border-bottom: 2px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-family: 'Lilita One', cursive;
+      font-size: 1.5rem;
+      color: var(--primary-orange);
+      line-height: 1;
+    }
+
+    .brand-badge {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-pill.online {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .status-pill.demo {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .btn-site {
+      background-color: #f1f5f9;
+      color: var(--text-dark);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .btn-site:hover { background-color: #e2e8f0; }
+
+    .btn-logout {
+      background-color: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fca5a5;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-logout:hover { background-color: #fecaca; }
+
+    .admin-user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: #fff7ed;
+      color: #ea580c;
+      border: 1px solid #fed7aa;
+    }
+
+    /* MAIN CONTAINER */
+    .main-wrap {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      flex: 1;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .page-title h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .page-title p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .btn-refresh {
+      background-color: var(--primary-teal);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(2, 146, 136, 0.25);
+    }
+
+    .btn-refresh:hover {
+      background-color: #027a71;
+      transform: translateY(-1px);
+    }
+
+    /* STATS CARDS GRID (6 Financial & Operational Metrics) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .stat-icon {
+      font-size: 1.5rem;
+    }
+
+    .stat-info h3 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-info .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .stat-subtext {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* NAVIGATION TABS (5 Modules) */
+    .nav-tabs-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 4px;
+      overflow-x: auto;
+    }
+
+    .module-tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .module-tab-btn:hover {
+      background-color: #f1f5f9;
+      color: var(--text-dark);
+    }
+
+    .module-tab-btn.active {
+      background-color: var(--primary-teal);
+      color: #ffffff;
+    }
+
+    .tab-badge {
+      background-color: #fee2e2;
+      color: #dc2626;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .module-tab-btn.active .tab-badge {
+      background-color: #ffffff;
+      color: var(--primary-teal);
+    }
+
+    /* CONTENT CARD */
+    .content-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+
+    .card-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-filter-btn {
+      background-color: #f1f5f9;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .status-filter-btn:hover {
+      background-color: #e2e8f0;
+      color: var(--text-dark);
+    }
+
+    .status-filter-btn.active {
+      background-color: var(--primary-teal);
+      border-color: var(--primary-teal);
+      color: #ffffff;
+    }
+
+    .search-input-wrap {
+      width: 100%;
+      max-width: 280px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 14px 8px 36px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary-teal); }
+
+    .search-icon-pos {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      opacity: 0.5;
+    }
+
+    /* RESPONSIVE TABLE */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    tr:hover td { background-color: #fbfdff; }
+
+    .order-id {
+      font-family: monospace;
+      font-weight: 800;
+      color: var(--primary-teal);
+    }
+
+    .order-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .customer-name {
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .customer-phone {
+      font-size: 0.8rem;
+      color: #0369a1;
+      font-weight: 600;
+    }
+
+    .customer-address {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      max-width: 200px;
+    }
+
+    .items-pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .item-pill {
+      font-size: 0.78rem;
+      background-color: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .order-total {
+      font-weight: 800;
+      color: var(--primary-orange);
+      font-size: 0.95rem;
+    }
+
+    /* BADGE STATUS */
+    .badge-status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .status-menunggu_pembayaran { background-color: #fef3c7; color: #92400e; }
+    .status-menunggu_verifikasi { background-color: #e0f2fe; color: #0369a1; }
+    .status-diproses            { background-color: #ffedd5; color: #ea580c; }
+    .status-siap_diambil        { background-color: #dcfce7; color: #166534; }
+    .status-dalam_pengiriman    { background-color: #ccfbf1; color: #0f766e; }
+    .status-selesai             { background-color: #dcfce7; color: #15803d; }
+    .status-dibatalkan          { background-color: #fee2e2; color: #b91c1c; }
+    .status-refund_pending      { background-color: #fef3c7; color: #b45309; }
+    .status-refunded            { background-color: #f1f5f9; color: #475569; }
+
+    /* ACTION BUTTONS */
+    .btn-action-sm {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .btn-verify {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+    .btn-verify:hover { background-color: #bae6fd; }
+
+    .btn-cook {
+      background-color: #ffedd5;
+      color: #ea580c;
+      border-color: #fed7aa;
+    }
+    .btn-cook:hover { background-color: #fed7aa; }
+
+    .btn-complete {
+      background-color: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+    .btn-complete:hover { background-color: #bbf7d0; }
+
+    .btn-cancel {
+      background-color: #fee2e2;
+      color: #dc2626;
+      border-color: #fca5a5;
+    }
+    .btn-cancel:hover { background-color: #fecaca; }
+
+    .btn-delete {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+    .btn-delete:hover {
+      background-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .btn-adjust {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+    .btn-adjust:hover { background-color: #e2e8f0; }
+
+    /* MODAL ADMIN */
+    .admin-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .admin-modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .admin-modal-box {
+      background-color: #ffffff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .admin-modal-header {
+      padding: 18px 24px;
+      border-bottom: 1.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 10;
+    }
+
+    .admin-modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .admin-modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .admin-modal-body {
+      padding: 24px;
+    }
+
+    .proof-preview-frame {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .proof-preview-img {
+      max-width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--text-muted);
+    }
+    .empty-icon { font-size: 2.8rem; margin-bottom: 8px; }
+
+    /* FOOTER */
+    .dashboard-footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand-wrap">
+        <img src="../assets/images/logo.png" alt="Logo Jajan Yuk!" class="brand-logo">
+        <div>
+          <span class="brand-title">Jajan Yuk!</span>
+          <span class="brand-badge">Admin</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="admin-user-pill" id="admin-user-pill" title="Akun Admin Aktif">
+          <span>👤</span> <span id="admin-user-email">admin@jajanyuk.com</span>
+        </span>
+        <span class="status-pill demo" id="connection-pill">
+          ● Mode Demo Lokal
+        </span>
+        <a href="../index.html" class="btn-site" target="_blank">Lihat Toko ↗</a>
+        <button class="btn-logout" id="btn-logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="main-wrap">
+    
+    <div class="page-header">
+      <div class="page-title">
+        <h1>Dashboard Manajemen & Penjualan</h1>
+        <p>Pantau pesanan konsumen, kelola stok menu, verifikasi bukti transfer, dan cek metrik keuangan.</p>
+      </div>
+      <button class="btn-refresh" id="btn-refresh">
+        <span>🔄 Segarkan Data</span>
+      </button>
+    </div>
+
+    <!-- METRICS STATS CARDS (6 Metrik Lengkap) -->
+    <section class="stats-grid">
+      <!-- 1. Gross Verified Payments -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h3>Gross Verified</h3>
+            <div class="stat-value" id="stat-gross-verified">Rp0</div>
+          </div>
+          <span class="stat-icon">💳</span>
+        </div>
+        <div class="stat-subtext">Total pembayaran tervalidasi</div>
+      </div>
+
+      <!-- 2. Gross Completed Sales -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h3>Gross Completed</h3>
+            <div class="stat-value" id="stat-gross-completed">Rp0</div>
+          </div>
+          <span class="stat-icon">💰</span>
+        </div>
+        <div class="stat-subtext">Penjualan bruto pesanan selesai</div>
+      </div>
+
+      <!-- 3. Realized Refunds -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h3>Realized Refunds</h3>
+            <div class="stat-value" id="stat-realized-refunds" style="color:#dc2626;">Rp0</div>
+          </div>
+          <span class="stat-icon">↩️</span>
+        </div>
+        <div class="stat-subtext">Total dana telah dikembalikan</div>
+      </div>
+
+      <!-- 4. Pending Liability -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h3>Pending Liability</h3>
+            <div class="stat-value" id="stat-pending-liability" style="color:#d97706;">Rp0</div>
+          </div>
+          <span class="stat-icon">⚠️</span>
+        </div>
+        <div class="stat-subtext">Kewajiban refund tertunda</div>
+      </div>
+
+      <!-- 5. Net Retained Revenue -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h3>Net Retained</h3>
+            <div class="stat-value" id="stat-net-retained" style="color:#16a34a;">Rp0</div>
+          </div>
+          <span class="stat-icon">📈</span>
+        </div>
+        <div class="stat-subtext">Pendapatan bersih aktual</div>
+      </div>
+
+      <!-- 6. Total Pesanan & Verifikasi -->
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h3>Total Pesanan</h3>
+            <div class="stat-value" id="stat-total-orders">0</div>
+          </div>
+          <span class="stat-icon">📦</span>
+        </div>
+        <div class="stat-subtext" id="stat-unverified-notice">0 butuh verifikasi</div>
+      </div>
+    </section>
+
+    <!-- MODULE NAVIGATION TABS (5 Tabs) -->
+    <nav class="nav-tabs-bar">
+      <button class="module-tab-btn active" data-tab="orders">
+        <span>📋 Pesanan Masuk</span>
+        <span class="tab-badge" id="badge-need-verify" hidden>0</span>
+      </button>
+      <button class="module-tab-btn" data-tab="products">
+        <span>🍡 Produk &amp; Stok</span>
+      </button>
+      <button class="module-tab-btn" data-tab="shipping">
+        <span>📍 Area Pengiriman (Rp0)</span>
+      </button>
+      <button class="module-tab-btn" data-tab="refunds">
+        <span>↩️ Manajemen Refund</span>
+      </button>
+      <button class="module-tab-btn" data-tab="reviews">
+        <span>⭐ Moderasi Ulasan</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================================
+         TAB 1: PESANAN MASUK & VERIFIKASI BUKTI PEMBAYARAN
+         ======================================================================== -->
+    <section class="content-card tab-content" id="tab-orders">
+      <div class="card-header-bar">
+        <!-- Status Filter Tabs -->
+        <div class="filter-tabs">
+          <button class="status-filter-btn active" data-status="Semua">Semua</button>
+          <button class="status-filter-btn" data-status="menunggu_verifikasi">Butuh Verifikasi</button>
+          <button class="status-filter-btn" data-status="menunggu_pembayaran">Menunggu Bayar</button>
+          <button class="status-filter-btn" data-status="diproses">Diproses / Dimasak</button>
+          <button class="status-filter-btn" data-status="siap_diambil">Siap / Diantar</button>
+          <button class="status-filter-btn" data-status="selesai">Selesai</button>
+          <button class="status-filter-btn" data-status="dibatalkan">Dibatalkan</button>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-input-wrap">
+          <span class="search-icon-pos">🔍</span>
+          <input type="search" class="search-input" id="order-search" placeholder="Cari ID, nama pelanggan...">
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ID &amp; Waktu</th>
+              <th>Pelanggan &amp; Layanan</th>
+              <th>Menu Dipesan</th>
+              <th>Total Tagihan</th>
+              <th>Status</th>
+              <th>Aksi Manajemen</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: MANAJEMEN PRODUK & STOK RESMI (Terkunci Sesuai Keputusan Bisnis)
+         ======================================================================== -->
+    <section class="content-card tab-content" id="tab-products" hidden>
+      <div class="card-header-bar">
+        <div>
+          <h2 style="font-size:1.2rem;font-weight:800;color:var(--text-dark);">Katalog 4 Produk Resmi &amp; Penyesuaian Stok</h2>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:2px;">
+            Harga dan produk resmi terkunci. Admin dapat memperbarui jumlah stok riil dan mencatat limbah (waste).
+          </p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Kategori</th>
+              <th>Harga Resmi</th>
+              <th>Stok Tersedia</th>
+              <th>Status</th>
+              <th>Aksi Stok</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: AREA LAYANAN PENGIRIMAN (100% GRATIS ONGKIR - Rp0)
+         ======================================================================== -->
+    <section class="content-card tab-content" id="tab-shipping" hidden>
+      <div class="card-header-bar">
+        <div>
+          <h2 style="font-size:1.2rem;font-weight:800;color:var(--text-dark);">Area Layanan Pengiriman (Gratis Ongkir Rp0)</h2>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:2px;">
+            Kebijakan toko: 100% Gratis Ongkir. Admin hanya mengatur nama area dan estimasi waktu antar.
+          </p>
+        </div>
+        <button class="btn-refresh" id="btn-add-area" style="background-color:var(--primary-orange);padding:8px 16px;">
+          <span>+ Tambah Area Baru</span>
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Area</th>
+              <th>Ongkos Kirim</th>
+              <th>Estimasi Pengantaran</th>
+              <th>Status Wilayah</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="shipping-tbody">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 4: MANAJEMEN REFUND & PENGEMBALIAN DANA
+         ======================================================================== -->
+    <section class="content-card tab-content" id="tab-refunds" hidden>
+      <div class="card-header-bar">
+        <div>
+          <h2 style="font-size:1.2rem;font-weight:800;color:var(--text-dark);">Daftar Pengembalian Dana (Refund)</h2>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:2px;">
+            Pesanan yang dibatalkan setelah pembayaran terverifikasi dicatat sebagai liabilitas hingga transfer selesai.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode Pesanan</th>
+              <th>Pelanggan</th>
+              <th>Nominal Refund</th>
+              <th>Alasan Pembatalan</th>
+              <th>Status Refund</th>
+              <th>Aksi Transfer</th>
+            </tr>
+          </thead>
+          <tbody id="refunds-tbody">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 5: MODERASI ULASAN PELANGGAN
+         ======================================================================== -->
+    <section class="content-card tab-content" id="tab-reviews" hidden>
+      <div class="card-header-bar">
+        <div>
+          <h2 style="font-size:1.2rem;font-weight:800;color:var(--text-dark);">Moderasi Ulasan &amp; Testimoni</h2>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:2px;">
+            Setujui ulasan nyata dari pelanggan untuk ditampilkan di halaman depan website.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Pelanggan</th>
+              <th>Produk</th>
+              <th>Rating Bintang</th>
+              <th>Komentar Ulasan</th>
+              <th>Tanggal</th>
+              <th>Status Moderasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="reviews-tbody">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: VERIFIKASI BUKTI PEMBAYARAN QRIS
+       ======================================================================== -->
+  <div class="admin-modal-overlay" id="modal-verify-proof" hidden>
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3>Verifikasi Bukti Pembayaran 🔍</h3>
+        <button class="admin-modal-close" id="close-verify-modal">×</button>
+      </div>
+      <div class="admin-modal-body">
+        
+        <div class="proof-preview-frame">
+          <img id="verify-proof-img" src="" alt="Bukti Transfer" class="proof-preview-img">
+        </div>
+
+        <div style="background:#f8fafc;padding:14px;border-radius:10px;margin-bottom:16px;font-size:0.85rem;">
+          <div>Kode Pesanan: <strong id="verify-order-id" style="color:var(--primary-teal);">-</strong></div>
+          <div>Pelanggan: <strong id="verify-customer-name">-</strong> (<span id="verify-customer-phone">-</span>)</div>
+          <div>Total Tagihan: <strong id="verify-total-amount" style="color:var(--primary-orange);font-size:1.1rem;">-</strong></div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <label style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:4px;">Catatan Admin (Opsional):</label>
+          <input type="text" id="verify-notes" style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:8px;" placeholder="Contoh: Pembayaran valid via GoPay">
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button class="btn-action-sm btn-complete" id="btn-approve-payment" style="flex:1;justify-content:center;padding:12px;font-size:0.9rem;">
+            <span>✓ Setujui Pembayaran (Valid)</span>
+          </button>
+          <button class="btn-action-sm btn-cancel" id="btn-reject-payment" style="flex:1;justify-content:center;padding:12px;font-size:0.9rem;">
+            <span>✕ Tolak Bukti Transfer</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: PENYESUAIAN STOK ABSOLUT & LIMBAH (WASTE)
+       ======================================================================== -->
+  <div class="admin-modal-overlay" id="modal-adjust-stock" hidden>
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3>Penyesuaian Stok Absolut 📦</h3>
+        <button class="admin-modal-close" id="close-adjust-modal">×</button>
+      </div>
+      <div class="admin-modal-body">
+        <h4 id="adjust-product-title" style="margin-bottom:14px;color:var(--primary-orange);">-</h4>
+
+        <div style="background:#f8fafc;padding:12px 14px;border-radius:10px;margin-bottom:14px;font-size:0.85rem;border:1px solid var(--border-color);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span>Stok Tersedia Saat Ini:</span>
+            <strong id="adjust-current-stock-val" style="color:#16a34a;font-size:1.1rem;">-</strong>
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">
+            💡 <strong>Penting:</strong> Nilai yang Anda masukkan akan langsung menjadi <strong>Stok Akhir</strong> (bukan penambahan). Sistem otomatis menghitung selisih (delta) dan mencatatnya ke log audit inventaris.
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:4px;">Stok Akhir Baru (Nilai Absolut):</label>
+          <input type="number" id="adjust-stock-value" min="0" style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:8px;" placeholder="Masukkan jumlah stok akhir" required>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:4px;">Pencatatan Limbah / Waste (Porsi rusak/basi jika ada):</label>
+          <input type="number" id="adjust-waste-value" min="0" value="0" style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:8px;">
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <label style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:4px;">Alasan Penyesuaian:</label>
+          <input type="text" id="adjust-reason" style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:8px;" placeholder="Contoh: Stok produksi sore / stock opname">
+        </div>
+
+        <button class="btn-action-sm btn-cook" id="btn-save-stock" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;font-weight:700;">
+          <span>Simpan Stok Akhir ➔</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: KONFIRMASI TRANSFER REFUND
+       ======================================================================== -->
+  <div class="admin-modal-overlay" id="modal-confirm-refund" hidden>
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3>Konfirmasi Transfer Refund ↩️</h3>
+        <button class="admin-modal-close" id="close-refund-modal">×</button>
+      </div>
+      <div class="admin-modal-body">
+        <div style="background:#f8fafc;padding:14px;border-radius:10px;margin-bottom:16px;font-size:0.85rem;">
+          <div>Kode Pesanan: <strong id="refund-order-id" style="color:var(--primary-teal);">-</strong></div>
+          <div>Nominal Refund: <strong id="refund-amount" style="color:#dc2626;font-size:1.1rem;">-</strong></div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:4px;">No. Referensi Transfer Bank / E-Wallet <span style="color:#dc2626;">*</span>:</label>
+          <input type="text" id="refund-ref-number" style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:8px;" placeholder="Contoh: TRF-BCA-82910283" required>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <label style="font-weight:700;font-size:0.85rem;display:block;margin-bottom:4px;">Catatan Tambahan:</label>
+          <input type="text" id="refund-notes" style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:8px;" placeholder="Contoh: Berhasil ditransfer ke rekening BCA pelanggan">
+        </div>
+
+        <button class="btn-action-sm btn-complete" id="btn-submit-refund-transfer" style="width:100%;justify-content:center;padding:12px;font-size:0.9rem;">
+          <span>✓ Tandai Refund Sukses Ditransfer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: KONFIRMASI HAPUS PESANAN TERPROTEKSI
+       ======================================================================== -->
+  <div class="admin-modal-overlay" id="modal-delete-order" hidden>
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3>Hapus Pesanan 🗑️</h3>
+        <button class="admin-modal-close" id="close-delete-modal">×</button>
+      </div>
+      <div class="admin-modal-body">
+        
+        <div id="delete-order-warning-banner" style="background:#fee2e2;border:1px solid #fca5a5;border-radius:10px;padding:12px 14px;margin-bottom:16px;color:#991b1b;font-size:0.85rem;line-height:1.4;">
+          ⚠️ <strong>Konfirmasi Penghapusan:</strong> Pesanan yang dihapus akan dibersihkan secara permanen dari database.
+        </div>
+
+        <div style="background:#f8fafc;padding:14px;border-radius:10px;margin-bottom:16px;font-size:0.85rem;border:1px solid var(--border-color);">
+          <div style="margin-bottom:6px;">Kode / ID Pesanan: <strong id="delete-order-id" style="color:var(--primary-teal);font-size:1rem;">-</strong></div>
+          <div style="margin-bottom:6px;">Pelanggan: <strong id="delete-customer-name">-</strong> (<span id="delete-customer-phone">-</span>)</div>
+          <div style="margin-bottom:6px;">Total Tagihan: <strong id="delete-total-amount" style="color:var(--primary-orange);">-</strong></div>
+          <div>Status Saat Ini: <span class="badge-status" id="delete-order-status">-</span></div>
+        </div>
+
+        <div id="delete-order-ineligible-msg" style="background:#fef2f2;border-left:4px solid #ef4444;padding:12px 14px;border-radius:4px;margin-bottom:16px;color:#b91c1c;font-size:0.85rem;line-height:1.4;" hidden>
+          <strong>Tidak Dapat Dihapus:</strong> <span id="delete-ineligible-text"></span>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:20px;">
+          <button type="button" class="btn-action-sm btn-adjust" id="btn-cancel-delete" style="flex:1;justify-content:center;padding:12px;font-size:0.9rem;">
+            Batal
+          </button>
+          <button type="button" class="btn-action-sm btn-delete" id="btn-confirm-delete" style="flex:1;justify-content:center;padding:12px;font-size:0.9rem;font-weight:700;">
+            🗑️ Hapus Permanen
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="dashboard-footer">
+    <p>© 2026 <strong>Jajan Yuk! Admin Management Portal</strong> — Sistem Terintegrasi Supabase V3</p>
+  </footer>
+
+  <!-- SCRIPT SUPABASE & DASHBOARD CONTROLLER -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // 1. Cek Autentikasi Admin
+      const session = window.SupabaseService ? window.SupabaseService.getAdminSession() : null;
+      if (!session) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      // Tampilkan akun email admin yang sedang login
+      const adminEmailEl = document.getElementById("admin-user-email");
+      if (adminEmailEl && session.email) {
+        adminEmailEl.textContent = session.email;
+      }
+
+      // Perbarui label status koneksi
+      const connPill = document.getElementById("connection-pill");
+      const health = window.SupabaseService ? await window.SupabaseService.testConnection() : { liveTables: false };
+      if (health && health.liveTables) {
+        connPill.textContent = "● Terhubung ke Supabase Live";
+        connPill.className = "status-pill online";
+      } else {
+        connPill.textContent = "● Mode Demo Lokal (Resilien)";
+        connPill.className = "status-pill demo";
+      }
+
+      // Tombol Logout
+      document.getElementById("btn-logout").addEventListener("click", async () => {
+        if (confirm("Apakah Anda yakin ingin keluar dari portal admin?")) {
+          await window.SupabaseService.logoutAdmin();
+          window.location.href = "login.html";
+        }
+      });
+
+      function formatRupiah(num) {
+        return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(num || 0);
+      }
+
+      function formatDateTime(isoString) {
+        if (!isoString) return "-";
+        const d = new Date(isoString);
+        return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+      }
+
+      // State data
+      let allOrders = [];
+      let currentFilterStatus = "Semua";
+      let activeOrderForModal = null;
+      let activeProductForAdjust = null;
+      let activeOrderForDelete = null;
+
+      // ======================================================================
+      // METRIK KEUANGAN & OPERASIONAL (6 Kartu)
+      // ======================================================================
+      async function updateAnalytics() {
+        const analytics = await window.SupabaseService.adminGetSalesAnalytics();
+        
+        document.getElementById("stat-gross-verified").textContent = formatRupiah(analytics.gross_verified_payments);
+        document.getElementById("stat-gross-completed").textContent = formatRupiah(analytics.gross_completed_sales);
+        document.getElementById("stat-realized-refunds").textContent = formatRupiah(analytics.realized_refunds);
+        document.getElementById("stat-pending-liability").textContent = formatRupiah(analytics.pending_liability);
+        document.getElementById("stat-net-retained").textContent = formatRupiah(analytics.net_retained_revenue);
+        document.getElementById("stat-total-orders").textContent = analytics.total_orders;
+
+        const unverifiedCount = analytics.pending_verification_count || 0;
+        const noticeEl = document.getElementById("stat-unverified-notice");
+        const badgeEl = document.getElementById("badge-need-verify");
+
+        if (unverifiedCount > 0) {
+          noticeEl.textContent = `⚠️ ${unverifiedCount} butuh verifikasi`;
+          noticeEl.style.color = "#dc2626";
+          noticeEl.style.fontWeight = "800";
+          if (badgeEl) {
+            badgeEl.textContent = unverifiedCount;
+            badgeEl.hidden = false;
+          }
+        } else {
+          noticeEl.textContent = "Semua pembayaran terverifikasi";
+          noticeEl.style.color = "var(--text-muted)";
+          noticeEl.style.fontWeight = "normal";
+          if (badgeEl) badgeEl.hidden = true;
+        }
+      }
+
+      // ======================================================================
+      // TAB 1: RENDER TABEL PESANAN MASUK
+      // ======================================================================
+      function renderOrdersTable() {
+        const tbody = document.getElementById("orders-tbody");
+        const query = (document.getElementById("order-search").value || "").toLowerCase().trim();
+
+        const filtered = allOrders.filter(order => {
+          const matchStatus = currentFilterStatus === "Semua" || order.status === currentFilterStatus;
+          const matchQuery = !query || 
+            (order.id && order.id.toLowerCase().includes(query)) ||
+            (order.customer_name && order.customer_name.toLowerCase().includes(query)) ||
+            (order.customer_phone && order.customer_phone.includes(query));
+          return matchStatus && matchQuery;
+        });
+
+        if (!filtered.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <div class="empty-icon">📭</div>
+                  <h4>Belum ada data pesanan</h4>
+                  <p>Pesanan yang dibuat oleh pelanggan akan otomatis muncul secara langsung di sini.</p>
+                </div>
+              </td>
+            </tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(o => {
+          const statusClass = "status-" + (o.status || "menunggu_pembayaran");
+          const itemsHtml = (o.items || []).map(i => {
+            return `<span class="item-pill">${i.product_name || i.name} (×${i.quantity || i.qty})</span>`;
+          }).join("");
+
+          const deliveryText = o.delivery_type === "delivery" ? "🛵 Diantar Kurir" : "🏪 Ambil Sendiri";
+
+          // Action buttons based on status
+          let actionBtns = "";
+          if (o.status === "menunggu_verifikasi") {
+            actionBtns += `<button class="btn-action-sm btn-verify" data-action="verify" data-id="${o.id}">🔍 Cek Bukti</button> `;
+          }
+          if (o.status === "diproses") {
+            if (!o.preparation_started_at) {
+              actionBtns += `<button class="btn-action-sm btn-cook" data-action="cook" data-id="${o.id}">🍳 Mulai Masak</button> `;
+            }
+            actionBtns += `<button class="btn-action-sm btn-complete" data-action="ready" data-id="${o.id}">📦 Siap / Diantar</button> `;
+          }
+          if (o.status === "siap_diambil" || o.status === "dalam_pengiriman") {
+            actionBtns += `<button class="btn-action-sm btn-complete" data-action="complete" data-id="${o.id}">✓ Selesai</button> `;
+          }
+          if (["menunggu_pembayaran", "menunggu_verifikasi"].includes(o.status)) {
+            actionBtns += `<button class="btn-action-sm btn-cancel" data-action="cancel" data-id="${o.id}">✕ Batalkan</button> `;
+          }
+
+          // Tombol Hapus Pesanan (Ikon tempat sampah konsisten di setiap pesanan)
+          actionBtns += `<button class="btn-action-sm btn-delete" data-action="delete" data-id="${o.id}" title="Hapus Pesanan">🗑️ Hapus</button>`;
+
+          return `
+            <tr>
+              <td>
+                <div class="order-id">${o.id}</div>
+                <div class="order-date">${formatDateTime(o.created_at)}</div>
+              </td>
+              <td>
+                <div class="customer-name">${o.customer_name || "Pelanggan"}</div>
+                <div class="customer-phone">📱 ${o.customer_phone || "-"}</div>
+                <div class="customer-address">
+                  <strong>${deliveryText}</strong>
+                  ${o.delivery_address ? `<br>${o.delivery_address}` : ""}
+                </div>
+                ${o.customer_note ? `<div class="customer-address" style="color:#d97706;"><em>"${o.customer_note}"</em></div>` : ""}
+              </td>
+              <td>
+                <div class="items-pill-list">${itemsHtml || "-"}</div>
+              </td>
+              <td>
+                <span class="order-total">${formatRupiah(o.total_amount)}</span>
+                <div style="font-size:0.75rem;color:#16a34a;font-weight:700;">Ongkir: Rp0</div>
+              </td>
+              <td>
+                <span class="badge-status ${statusClass}">${o.status.replace(/_/g, ' ')}</span>
+              </td>
+              <td>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                  ${actionBtns || '<span style="font-size:0.8rem;color:var(--text-muted);">-</span>'}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // ======================================================================
+      // TAB 2: RENDER KATALOG & STOK RESMI
+      // ======================================================================
+      async function renderProductsTable() {
+        const tbody = document.getElementById("products-tbody");
+        const products = await window.SupabaseService.getProducts();
+
+        tbody.innerHTML = products.map(p => `
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="../${p.image_url}" alt="${p.name}" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#f8fafc;padding:2px;">
+                <div>
+                  <strong style="font-size:0.95rem;">${p.name}</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);">${p.description || ""}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="item-pill">${p.category}</span></td>
+            <td><strong style="color:var(--primary-orange);font-size:0.95rem;">${formatRupiah(p.price)}</strong> / ${p.unit_name || 'porsi'}</td>
+            <td>
+              <strong style="font-size:1.1rem;color:${p.stock > 10 ? '#16a34a' : '#dc2626'};">${p.stock}</strong> ${p.unit_name || 'porsi'}
+            </td>
+            <td>
+              <span class="badge-status ${p.is_active ? 'status-selesai' : 'status-dibatalkan'}">
+                ${p.is_active ? 'Aktif Dijual' : 'Non-aktif'}
+              </span>
+            </td>
+            <td>
+              <button class="btn-action-sm btn-adjust" data-action="adjust-stock" data-id="${p.id}" data-name="${p.name}" data-stock="${p.stock}">
+                ✏️ Sesuaikan Stok
+              </button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      // ======================================================================
+      // TAB 3: RENDER AREA PENGIRIMAN (GRATIS ONGKIR)
+      // ======================================================================
+      async function renderShippingTable() {
+        const tbody = document.getElementById("shipping-tbody");
+        const areas = await window.SupabaseService.getAllShippingAreas();
+
+        tbody.innerHTML = areas.map(a => `
+          <tr>
+            <td><strong>📍 ${a.area_name}</strong></td>
+            <td><strong style="color:#16a34a;">Rp0 (100% GRATIS ONGKIR)</strong></td>
+            <td>${a.estimated_time || '20-30 menit'}</td>
+            <td>
+              <span class="badge-status ${a.is_active ? 'status-selesai' : 'status-dibatalkan'}">
+                ${a.is_active ? 'Aktif Melayani' : 'Non-aktif'}
+              </span>
+            </td>
+            <td>
+              <button class="btn-action-sm ${a.is_active ? 'btn-cancel' : 'btn-complete'}" data-action="toggle-shipping" data-id="${a.id}" data-active="${a.is_active}">
+                ${a.is_active ? 'Nonaktifkan' : 'Aktifkan'}
+              </button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      // ======================================================================
+      // TAB 4: RENDER DAFTAR REFUND
+      // ======================================================================
+      async function renderRefundsTable() {
+        const tbody = document.getElementById("refunds-tbody");
+        const refunds = await window.SupabaseService.adminGetRefunds();
+
+        if (!refunds.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <div class="empty-icon">✅</div>
+                  <h4>Tidak ada kewajiban refund saat ini</h4>
+                  <p>Seluruh transaksi pembatalan dana telah diselesaikan.</p>
+                </div>
+              </td>
+            </tr>`;
+          return;
+        }
+
+        tbody.innerHTML = refunds.map(r => {
+          const req = r.refund_request || {};
+          const isDone = req.status === "completed" || r.status === "refunded";
+          return `
+            <tr>
+              <td><span class="order-id">${r.id}</span></td>
+              <td><strong>${r.customer_name}</strong><br><span style="font-size:0.8rem;color:#0369a1;">${r.customer_phone}</span></td>
+              <td><strong style="color:#dc2626;font-size:1rem;">${formatRupiah(r.total_amount)}</strong></td>
+              <td>${req.reason || r.cancellation_reason || 'Pembatalan pesanan'}</td>
+              <td>
+                <span class="badge-status ${isDone ? 'status-selesai' : 'status-refund_pending'}">
+                  ${isDone ? 'Selesai Ditransfer' : 'Menunggu Transfer'}
+                </span>
+                ${req.transfer_ref ? `<br><small style="font-family:monospace;font-size:0.75rem;">Ref: ${req.transfer_ref}</small>` : ''}
+              </td>
+              <td>
+                ${isDone ? '<span style="color:#16a34a;font-weight:700;">✓ Selesai</span>' : `
+                  <button class="btn-action-sm btn-verify" data-action="confirm-refund" data-id="${r.id}" data-amount="${r.total_amount}">
+                    💳 Input Transfer
+                  </button>
+                `}
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // ======================================================================
+      // TAB 5: RENDER MODERASI ULASAN
+      // ======================================================================
+      async function renderReviewsTable() {
+        const tbody = document.getElementById("reviews-tbody");
+        const reviews = await window.SupabaseService.adminGetReviews();
+
+        if (!reviews.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7">
+                <div class="empty-state">
+                  <div class="empty-icon">⭐</div>
+                  <h4>Belum ada ulasan dari pelanggan</h4>
+                  <p>Ulasan langsung yang dikirim oleh pelanggan dari website akan muncul di sini untuk ditinjau admin.</p>
+                </div>
+              </td>
+            </tr>`;
+          return;
+        }
+
+        tbody.innerHTML = reviews.map(rev => {
+          const isAppr = rev.approval_status === 'approved' || rev.is_approved === true;
+          const isRej = rev.approval_status === 'rejected';
+          const statusClass = isAppr ? 'status-selesai' : (isRej ? 'status-dibatalkan' : 'status-menunggu_pembayaran');
+          const statusLabel = isAppr ? '✓ Disetujui (Tayang)' : (isRej ? '✕ Ditolak' : '⏳ Menunggu Persetujuan');
+
+          return `
+          <tr>
+            <td>
+              <strong>${rev.customer_name}</strong>
+              ${rev.order_id ? `<br><small style="color:var(--text-muted);">Ref: ${rev.order_id}</small>` : '<br><span style="font-size:0.75rem;color:var(--primary-teal);font-weight:600;">Direct Web Review</span>'}
+            </td>
+            <td>
+              <span class="item-pill" style="font-weight:700;background:#fff7ed;color:#ea580c;border:1px solid #fed7aa;">
+                ${rev.product_name || 'Jajanan Favorit'}
+              </span>
+            </td>
+            <td>
+              <strong style="color:#f59e0b;font-size:1.1rem;">${'★'.repeat(rev.rating)}</strong>
+              <span style="font-size:0.8rem;color:var(--text-muted);">(${rev.rating}/5)</span>
+            </td>
+            <td style="max-width:320px;line-height:1.4;">"${rev.comment || rev.review_text}"</td>
+            <td>${formatDateTime(rev.created_at)}</td>
+            <td>
+              <span class="badge-status ${statusClass}">${statusLabel}</span>
+            </td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${!isAppr ? `
+                  <button class="btn-action-sm btn-complete" data-action="approve-review" data-id="${rev.id}" title="Setujui agar tampil di web">
+                    ✓ Setujui
+                  </button>
+                ` : `
+                  <button class="btn-action-sm btn-cancel" data-action="reject-review" data-id="${rev.id}" title="Sembunyikan/Tolak ulasan">
+                    ✕ Tolak
+                  </button>
+                `}
+                <button class="btn-action-sm btn-delete" data-action="delete-review" data-id="${rev.id}" title="Hapus Ulasan Permanen">
+                  🗑️ Hapus
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+        }).join("");
+      }
+
+      // ======================================================================
+      // FUNGSI MUAT ULANG SEMUA DATA
+      // ======================================================================
+      async function loadAllData() {
+        allOrders = await window.SupabaseService.adminGetOrders();
+        await updateAnalytics();
+        renderOrdersTable();
+        renderProductsTable();
+        renderShippingTable();
+        renderRefundsTable();
+        renderReviewsTable();
+      }
+
+      // ======================================================================
+      // EVENT LISTENERS TABEL PESANAN & AKSI
+      // ======================================================================
+      document.getElementById("orders-tbody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+
+        const action = btn.dataset.action;
+        const orderId = btn.dataset.id;
+        const order = allOrders.find(o => o.id === orderId);
+        if (!order) return;
+
+        if (action === "verify") {
+          activeOrderForModal = order;
+          document.getElementById("verify-order-id").textContent = order.id;
+          document.getElementById("verify-customer-name").textContent = order.customer_name;
+          document.getElementById("verify-customer-phone").textContent = order.customer_phone;
+          document.getElementById("verify-total-amount").textContent = formatRupiah(order.total_amount);
+
+          const proofImg = document.getElementById("verify-proof-img");
+          const sub = order.proof_submission;
+          if (sub && sub.data_url) {
+            proofImg.src = sub.data_url;
+          } else if (order.payment_proof_url) {
+            proofImg.src = order.payment_proof_url;
+          } else {
+            // Gunakan placeholder atau dummy image
+            proofImg.src = "../assets/images/qris-code.jpeg";
+          }
+
+          document.getElementById("modal-verify-proof").hidden = false;
+          document.getElementById("modal-verify-proof").classList.add("open");
+        } else if (action === "cook") {
+          btn.disabled = true;
+          await window.SupabaseService.adminStartPreparation(orderId);
+          await loadAllData();
+        } else if (action === "ready") {
+          btn.disabled = true;
+          const nextStatus = order.delivery_type === "delivery" ? "dalam_pengiriman" : "siap_diambil";
+          await window.SupabaseService.adminUpdateOrderStatus(orderId, nextStatus, "Pesanan siap diserahkan/diantar");
+          await loadAllData();
+        } else if (action === "complete") {
+          btn.disabled = true;
+          await window.SupabaseService.adminUpdateOrderStatus(orderId, "selesai", "Pesanan telah selesai diterima pembeli");
+          await loadAllData();
+        } else if (action === "cancel") {
+          const reason = prompt("Masukkan alasan pembatalan pesanan:", "Pembeli membatalkan pesanan");
+          if (reason !== null) {
+            btn.disabled = true;
+            await window.SupabaseService.adminUpdateOrderStatus(orderId, "dibatalkan", reason);
+            await loadAllData();
+          }
+        } else if (action === "delete") {
+          activeOrderForDelete = order;
+          document.getElementById("delete-order-id").textContent = order.id;
+          document.getElementById("delete-customer-name").textContent = order.customer_name || "Pelanggan";
+          document.getElementById("delete-customer-phone").textContent = order.customer_phone || "-";
+          document.getElementById("delete-total-amount").textContent = formatRupiah(order.total_amount);
+
+          const statusBadge = document.getElementById("delete-order-status");
+          statusBadge.className = `badge-status status-${order.status || 'menunggu_pembayaran'}`;
+          statusBadge.textContent = (order.status || "").replace(/_/g, " ");
+
+          const ineligibleEl = document.getElementById("delete-order-ineligible-msg");
+          const ineligibleText = document.getElementById("delete-ineligible-text");
+          const confirmBtn = document.getElementById("btn-confirm-delete");
+          const warningBanner = document.getElementById("delete-order-warning-banner");
+
+          // Evaluasi aturan kelayakan penghapusan terproteksi
+          let ineligibleReason = null;
+          if (order.status === "selesai") {
+            ineligibleReason = "Pesanan ini telah berstatus 'selesai' dan tercatat resmi dalam laporan penjualan. Data dilindungi dan tidak dapat dihapus permanen.";
+          } else if (order.refund_request || order.refund_status === "completed" || order.status === "refunded") {
+            ineligibleReason = "Pesanan ini memiliki riwayat transaksi refund. Demi audit pembukuan keuangan, data tidak dapat dihapus.";
+          } else if (["diproses", "siap_diambil", "dalam_pengiriman"].includes(order.status) || order.verified_at) {
+            ineligibleReason = "Pembayaran telah terverifikasi sah atau pesanan sedang diproses di dapur. Pesanan tidak dapat dihapus langsung.";
+          } else if (order.status === "menunggu_verifikasi" || (order.proof_submission && order.proof_submission.status === "submitted" && !order.cancellation_reason)) {
+            ineligibleReason = "Pesanan memiliki bukti transfer yang belum ditangani admin. Silakan periksa atau tolak bukti transfer terlebih dahulu.";
+          }
+
+          if (ineligibleReason) {
+            ineligibleEl.hidden = false;
+            ineligibleText.textContent = ineligibleReason;
+            confirmBtn.disabled = true;
+            confirmBtn.style.opacity = "0.45";
+            confirmBtn.style.cursor = "not-allowed";
+            warningBanner.style.display = "none";
+          } else {
+            ineligibleEl.hidden = true;
+            confirmBtn.disabled = false;
+            confirmBtn.style.opacity = "1";
+            confirmBtn.style.cursor = "pointer";
+            warningBanner.style.display = "block";
+            if (order.status === "menunggu_pembayaran") {
+              warningBanner.innerHTML = "⚠️ <strong>Pesanan Belum Dibayar:</strong> Menghapus pesanan ini akan mengembalikan alokasi stok ke inventaris (tepat 1 kali) dan menghapus data secara permanen.";
+            } else {
+              warningBanner.innerHTML = "⚠️ <strong>Pesanan Telah Dibatalkan:</strong> Stok sebelumnya sudah dikembalikan saat pembatalan (tidak ada pengembalian stok ganda). Data akan dibersihkan permanen.";
+            }
+          }
+
+          document.getElementById("modal-delete-order").hidden = false;
+          document.getElementById("modal-delete-order").classList.add("open");
+        }
+      });
+
+      // Delete Order Modal Listeners
+      const closeDeleteModal = () => {
+        document.getElementById("modal-delete-order").hidden = true;
+        document.getElementById("modal-delete-order").classList.remove("open");
+        activeOrderForDelete = null;
+      };
+      document.getElementById("close-delete-modal").addEventListener("click", closeDeleteModal);
+      document.getElementById("btn-cancel-delete").addEventListener("click", closeDeleteModal);
+
+      document.getElementById("btn-confirm-delete").addEventListener("click", async () => {
+        if (!activeOrderForDelete) return;
+        const btn = document.getElementById("btn-confirm-delete");
+        btn.disabled = true;
+        btn.textContent = "Menghapus...";
+
+        try {
+          const res = await window.SupabaseService.adminDeleteOrder(activeOrderForDelete.id);
+          if (res.success) {
+            alert(`Sukses: ${res.message || "Pesanan berhasil dihapus permanen."}`);
+            closeDeleteModal();
+            await loadAllData();
+          } else {
+            alert(`Gagal: ${res.error || "Pesanan tidak dapat dihapus."}`);
+            btn.disabled = false;
+            btn.textContent = "🗑️ Hapus Permanen";
+          }
+        } catch (err) {
+          alert(`Terjadi kesalahan: ${err.message}`);
+          btn.disabled = false;
+          btn.textContent = "🗑️ Hapus Permanen";
+        }
+      });
+
+      // Approve / Reject Proof Modal Buttons
+      document.getElementById("btn-approve-payment").addEventListener("click", async () => {
+        if (!activeOrderForModal) return;
+        const notes = document.getElementById("verify-notes").value;
+        const btn = document.getElementById("btn-approve-payment");
+        btn.disabled = true;
+        await window.SupabaseService.adminVerifyPayment(activeOrderForModal.id, true, notes);
+        document.getElementById("modal-verify-proof").hidden = true;
+        document.getElementById("modal-verify-proof").classList.remove("open");
+        btn.disabled = false;
+        await loadAllData();
+      });
+
+      document.getElementById("btn-reject-payment").addEventListener("click", async () => {
+        if (!activeOrderForModal) return;
+        const notes = document.getElementById("verify-notes").value || "Bukti transfer tidak valid";
+        const btn = document.getElementById("btn-reject-payment");
+        btn.disabled = true;
+        await window.SupabaseService.adminVerifyPayment(activeOrderForModal.id, false, notes);
+        document.getElementById("modal-verify-proof").hidden = true;
+        document.getElementById("modal-verify-proof").classList.remove("open");
+        btn.disabled = false;
+        await loadAllData();
+      });
+
+      document.getElementById("close-verify-modal").addEventListener("click", () => {
+        document.getElementById("modal-verify-proof").hidden = true;
+        document.getElementById("modal-verify-proof").classList.remove("open");
+      });
+
+      // Products Table Adjust Stock
+      document.getElementById("products-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action='adjust-stock']");
+        if (!btn) return;
+        activeProductForAdjust = {
+          id: btn.dataset.id,
+          name: btn.dataset.name,
+          stock: btn.dataset.stock
+        };
+        document.getElementById("adjust-product-title").textContent = `Produk: ${btn.dataset.name}`;
+        const currentStockEl = document.getElementById("adjust-current-stock-val");
+        if (currentStockEl) {
+          currentStockEl.textContent = `${btn.dataset.stock} porsi`;
+        }
+        document.getElementById("adjust-stock-value").value = btn.dataset.stock;
+        document.getElementById("adjust-waste-value").value = 0;
+        document.getElementById("modal-adjust-stock").hidden = false;
+        document.getElementById("modal-adjust-stock").classList.add("open");
+      });
+
+      document.getElementById("close-adjust-modal").addEventListener("click", () => {
+        document.getElementById("modal-adjust-stock").hidden = true;
+        document.getElementById("modal-adjust-stock").classList.remove("open");
+      });
+
+      document.getElementById("btn-save-stock").addEventListener("click", async () => {
+        if (!activeProductForAdjust) return;
+        const newStock = document.getElementById("adjust-stock-value").value;
+        const wasteQty = document.getElementById("adjust-waste-value").value;
+        const reason = document.getElementById("adjust-reason").value || "Penyesuaian stok manual";
+
+        if (newStock === "" || parseInt(newStock, 10) < 0) {
+          alert("Jumlah stok akhir tidak boleh kosong atau bernilai negatif!");
+          return;
+        }
+
+        const btn = document.getElementById("btn-save-stock");
+        btn.disabled = true;
+        btn.textContent = "Menyimpan...";
+
+        const res = await window.SupabaseService.adminUpdateProductStock(activeProductForAdjust.id, newStock, reason, wasteQty);
+        btn.disabled = false;
+        btn.textContent = "Simpan Stok Akhir ➔";
+
+        if (res.success) {
+          let msg = `Stok produk ${activeProductForAdjust.name} berhasil diatur menjadi ${newStock} porsi.`;
+          if (res.data && res.data.delta !== undefined) {
+            msg += ` (Selisih mutasi: ${res.data.delta > 0 ? '+' : ''}${res.data.delta})`;
+          }
+          if (res.data && res.data.active_reserved > 0) {
+            msg += `\nInformasi: Terdapat ${res.data.active_reserved} porsi yang sedang direservasi pada pesanan aktif.`;
+          }
+          alert(msg);
+          document.getElementById("modal-adjust-stock").hidden = true;
+          document.getElementById("modal-adjust-stock").classList.remove("open");
+          await renderProductsTable();
+        } else {
+          alert(`Gagal memperbarui stok: ${res.error || "Terjadi kesalahan"}`);
+        }
+      });
+
+      // Toggle Shipping Area
+      document.getElementById("shipping-tbody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action='toggle-shipping']");
+        if (!btn) return;
+        const areaId = btn.dataset.id;
+        const currentActive = btn.dataset.active === "true";
+        btn.disabled = true;
+        await window.SupabaseService.adminToggleShippingArea(areaId, !currentActive);
+        await renderShippingTable();
+      });
+
+      // Add Shipping Area Button
+      document.getElementById("btn-add-area").addEventListener("click", async () => {
+        const areaName = prompt("Masukkan nama wilayah layanan pengantaran baru:");
+        if (!areaName || !areaName.trim()) return;
+        const estTime = prompt("Estimasi waktu pengantaran (contoh: 20-30 menit):", "20-30 menit") || "20-30 menit";
+        await window.SupabaseService.adminAddShippingArea(areaName, estTime);
+        await renderShippingTable();
+      });
+
+      // Refund Transfer Input
+      let activeRefundOrderId = null;
+      document.getElementById("refunds-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action='confirm-refund']");
+        if (!btn) return;
+        activeRefundOrderId = btn.dataset.id;
+        document.getElementById("refund-order-id").textContent = activeRefundOrderId;
+        document.getElementById("refund-amount").textContent = formatRupiah(btn.dataset.amount);
+        document.getElementById("modal-confirm-refund").hidden = false;
+        document.getElementById("modal-confirm-refund").classList.add("open");
+      });
+
+      document.getElementById("close-refund-modal").addEventListener("click", () => {
+        document.getElementById("modal-confirm-refund").hidden = true;
+        document.getElementById("modal-confirm-refund").classList.remove("open");
+      });
+
+      document.getElementById("btn-submit-refund-transfer").addEventListener("click", async () => {
+        if (!activeRefundOrderId) return;
+        const refNum = (document.getElementById("refund-ref-number").value || "").trim();
+        const notes = (document.getElementById("refund-notes").value || "").trim();
+
+        if (!refNum) {
+          alert("Silakan masukkan nomor referensi transfer.");
+          return;
+        }
+
+        const btn = document.getElementById("btn-submit-refund-transfer");
+        btn.disabled = true;
+        await window.SupabaseService.adminConfirmRefundTransfer(activeRefundOrderId, refNum, notes);
+        document.getElementById("modal-confirm-refund").hidden = true;
+        document.getElementById("modal-confirm-refund").classList.remove("open");
+        btn.disabled = false;
+        await loadAllData();
+      });
+
+      // Reviews Moderation Actions (Setujui, Tolak, Hapus)
+      document.getElementById("reviews-tbody").addEventListener("click", async (e) => {
+        const approveBtn = e.target.closest("button[data-action='approve-review']");
+        const rejectBtn = e.target.closest("button[data-action='reject-review']");
+        const deleteBtn = e.target.closest("button[data-action='delete-review']");
+
+        if (approveBtn) {
+          approveBtn.disabled = true;
+          await window.SupabaseService.adminModerateReview(approveBtn.dataset.id, "approved", false);
+          await renderReviewsTable();
+        } else if (rejectBtn) {
+          rejectBtn.disabled = true;
+          await window.SupabaseService.adminModerateReview(rejectBtn.dataset.id, "rejected", false);
+          await renderReviewsTable();
+        } else if (deleteBtn) {
+          if (confirm("Apakah Anda yakin ingin menghapus ulasan ini secara permanen?")) {
+            deleteBtn.disabled = true;
+            await window.SupabaseService.adminDeleteReview(deleteBtn.dataset.id);
+            await renderReviewsTable();
+          }
+        }
+      });
+
+      // Module Navigation Tabs Switcher
+      document.querySelectorAll(".module-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelector(".module-tab-btn.active").classList.remove("active");
+          btn.classList.add("active");
+
+          const targetTab = btn.dataset.tab;
+          document.querySelectorAll(".tab-content").forEach(c => c.hidden = true);
+          const targetEl = document.getElementById("tab-" + targetTab);
+          if (targetEl) targetEl.hidden = false;
+          if (targetTab === "reviews") {
+            renderReviewsTable();
+          }
+        });
+      });
+
+      // Status Filter Buttons in Tab 1
+      document.querySelectorAll(".status-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelector(".status-filter-btn.active").classList.remove("active");
+          btn.classList.add("active");
+          currentFilterStatus = btn.dataset.status;
+          renderOrdersTable();
+        });
+      });
+
+      // Kotak Cari Pesanan
+      document.getElementById("order-search").addEventListener("input", renderOrdersTable);
+
+      // Tombol Refresh
+      document.getElementById("btn-refresh").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-refresh");
+        btn.innerHTML = "<span>Memuat...</span>";
+        await loadAllData();
+        btn.innerHTML = "<span>🔄 Segarkan Data</span>";
+      });
+
+      // Muat Data Pertama Kali
+      await loadAllData();
+
+      // Realtime listener antar-tab browser (saat konsumen unggah bukti di tab lain)
+      window.addEventListener("storage", async (e) => {
+        if (e.key === "jajan_orders") {
+          await loadAllData();
+        }
+      });
+
+      // Auto-refresh data secara berkala setiap 5 detik agar selalu up-to-date
+      setInterval(async () => {
+        await loadAllData();
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
